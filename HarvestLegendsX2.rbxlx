@@ -1,0 +1,1429 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<Meta name="ExplicitAutoJoints">true</Meta>
+<Item class="Workspace" referent="RBX00000085"><Properties><string name="Name">Workspace</string></Properties>
+<Item class="Part" referent="RBX00000078"><Properties><string name="Name">Baseplate</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>-10</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>2048</X><Y>20</Y><Z>2048</Z></Vector3><Color3uint8 name="Color3uint8">4284704371</Color3uint8><token name="Material">256</token><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties><Item class="Texture" referent="RBX00000077"><Properties><string name="Name">Texture</string><token name="Face">1</token><Content name="Texture"><url>rbxassetid://6372755229</url></Content><float name="StudsPerTileU">8</float><float name="StudsPerTileV">8</float><float name="Transparency">0.8</float><Color3 name="Color3"><R>0</R><G>0</G><B>0</B></Color3></Properties></Item></Item>
+<Item class="SpawnLocation" referent="RBX00000084"><Properties><string name="Name">SpawnLocation</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>16</X><Y>1</Y><Z>16</Z></Vector3><Color3uint8 name="Color3uint8">4293454576</Color3uint8><token name="Material">272</token><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="Neutral">true</bool><int name="Duration">0</int></Properties><Item class="SurfaceGui" referent="RBX00000083"><Properties><string name="Name">Decoration</string><token name="Face">1</token><token name="SizingMode">1</token><Vector2 name="CanvasSize"><X>400</X><Y>400</Y></Vector2></Properties><Item class="Frame" referent="RBX00000079"><Properties><string name="Name">Ray0</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">0.0</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX0000007A"><Properties><string name="Name">Ray1</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">22.5</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX0000007B"><Properties><string name="Name">Ray2</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">45.0</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX0000007C"><Properties><string name="Name">Ray3</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">67.5</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX0000007D"><Properties><string name="Name">Ray4</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">90.0</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX0000007E"><Properties><string name="Name">Ray5</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">112.5</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX0000007F"><Properties><string name="Name">Ray6</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">135.0</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX00000080"><Properties><string name="Name">Ray7</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>22</XO><YS>0</YS><YO>360</YO></UDim2><float name="Rotation">157.5</float><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties></Item><Item class="Frame" referent="RBX00000082"><Properties><string name="Name">Core</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>90</XO><YS>0</YS><YO>90</YO></UDim2><Color3 name="BackgroundColor3"><R>0.05882</R><G>0.05882</G><B>0.07843</B></Color3><float name="BorderSizePixel">0</float></Properties><Item class="UICorner" referent="RBX00000081"><Properties><string name="Name">Corner</string><UDim name="CornerRadius"><S>1</S><O>0</O></UDim></Properties></Item></Item></Item></Item>
+<Item class="Folder" referent="RBX00000086"><Properties><string name="Name">Trees</string></Properties><Item class="Model" referent="RBX0000001F"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000001D"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-16</X><Y>6</Y><Z>-22</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000001E"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-16</X><Y>15</Y><Z>-22</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000022"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000020"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>20</X><Y>6</Y><Z>-26</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000021"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>20</X><Y>15</Y><Z>-26</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000025"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000023"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-30</X><Y>6</Y><Z>14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000024"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-30</X><Y>15</Y><Z>14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000028"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000026"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>26</X><Y>6</Y><Z>22</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000027"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>26</X><Y>15</Y><Z>22</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000002B"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000029"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-58.98</X><Y>6</Y><Z>-53.84</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000002A"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-58.98</X><Y>15</Y><Z>-53.84</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000002E"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000002C"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-56.14</X><Y>6</Y><Z>62.99</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000002D"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-56.14</X><Y>15</Y><Z>62.99</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000031"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000002F"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>53.01</X><Y>6</Y><Z>90.52</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000030"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>53.01</X><Y>15</Y><Z>90.52</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000034"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000032"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-75.89</X><Y>6</Y><Z>68.01</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000033"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-75.89</X><Y>15</Y><Z>68.01</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000037"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000035"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>53.29</X><Y>6</Y><Z>-28.55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000036"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>53.29</X><Y>15</Y><Z>-28.55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000003A"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000038"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>51.56</X><Y>6</Y><Z>-2.51</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000039"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>51.56</X><Y>15</Y><Z>-2.51</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000003D"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000003B"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-62.46</X><Y>6</Y><Z>-93.52</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000003C"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-62.46</X><Y>15</Y><Z>-93.52</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000040"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000003E"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>80.86</X><Y>6</Y><Z>66.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000003F"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>80.86</X><Y>15</Y><Z>66.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000043"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000041"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-20.06</X><Y>6</Y><Z>-60.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000042"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-20.06</X><Y>15</Y><Z>-60.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000046"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000044"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>28.18</X><Y>6</Y><Z>-86.61</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000045"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>28.18</X><Y>15</Y><Z>-86.61</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000049"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000047"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>42.18</X><Y>6</Y><Z>-73.94</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000048"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>42.18</X><Y>15</Y><Z>-73.94</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000004C"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000004A"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-112.86</X><Y>6</Y><Z>28.27</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000004B"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-112.86</X><Y>15</Y><Z>28.27</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000004F"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000004D"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>17.28</X><Y>6</Y><Z>-58.48</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000004E"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>17.28</X><Y>15</Y><Z>-58.48</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000052"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000050"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-41.13</X><Y>6</Y><Z>-104.93</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000051"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-41.13</X><Y>15</Y><Z>-104.93</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000055"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000053"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-54.73</X><Y>6</Y><Z>15.1</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000054"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-54.73</X><Y>15</Y><Z>15.1</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000058"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000056"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>12.06</X><Y>6</Y><Z>37.92</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000057"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>12.06</X><Y>15</Y><Z>37.92</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000005B"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000059"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-86.09</X><Y>6</Y><Z>-13.88</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000005A"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-86.09</X><Y>15</Y><Z>-13.88</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000005E"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000005C"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-33.41</X><Y>6</Y><Z>-17.63</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000005D"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-33.41</X><Y>15</Y><Z>-17.63</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000061"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000005F"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-75.34</X><Y>6</Y><Z>49.51</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000060"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-75.34</X><Y>15</Y><Z>49.51</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000064"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000062"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-33.69</X><Y>6</Y><Z>-38.21</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000063"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-33.69</X><Y>15</Y><Z>-38.21</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000067"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000065"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-15.87</X><Y>6</Y><Z>71.15</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000066"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-15.87</X><Y>15</Y><Z>71.15</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000006A"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000068"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>88.85</X><Y>6</Y><Z>-51.4</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000069"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>88.85</X><Y>15</Y><Z>-51.4</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX0000006D"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000006B"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-40.25</X><Y>6</Y><Z>94.16</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000006C"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-40.25</X><Y>15</Y><Z>94.16</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000070"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX0000006E"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>13.3</X><Y>6</Y><Z>-80.68</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX0000006F"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>13.3</X><Y>15</Y><Z>-80.68</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000073"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000071"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>26.67</X><Y>6</Y><Z>114.74</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000072"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>26.67</X><Y>15</Y><Z>114.74</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item><Item class="Model" referent="RBX00000076"><Properties><string name="Name">Tree</string></Properties><Item class="Part" referent="RBX00000074"><Properties><string name="Name">Trunk</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>6.07</X><Y>6</Y><Z>-37.85</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>3</X><Y>12</Y><Z>3</Z></Vector3><Color3uint8 name="Color3uint8">4291663435</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item><Item class="Part" referent="RBX00000075"><Properties><string name="Name">Leaves</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>6.07</X><Y>15</Y><Z>-37.85</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>8</X><Y>7</Y><Z>8</Z></Vector3><Color3uint8 name="Color3uint8">4284461660</Color3uint8><token name="Material">256</token><token name="TopSurface">4</token><token name="BottomSurface">4</token><token name="LeftSurface">4</token><token name="RightSurface">4</token><token name="FrontSurface">4</token><token name="BackSurface">4</token></Properties></Item></Item></Item>
+</Item>
+<Item class="Lighting" referent="RBX00000087"><Properties><string name="Name">Lighting</string><float name="Brightness">3</float><string name="TimeOfDay">15:18:00</string></Properties></Item>
+<Item class="ReplicatedStorage" referent="RBX00000088"><Properties><string name="Name">ReplicatedStorage</string></Properties></Item>
+<Item class="ServerScriptService" referent="RBX00000089"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX0000008A"><Properties><string name="Name">GameServer</string><bool name="Disabled">false</bool><ProtectedString name="Source"><![CDATA[-- HARVEST LEGENDS X  |  Script de SERVIDOR
+-- Tudo (árvores, spawn, dados, machado, nametag) é criado por aqui.
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local TS = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+local DSS
+pcall(function()
+	DSS = game:GetService("DataStoreService")
+end)
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+
+----------------------------------------------------------------------
+-- CONFIGURAÇÃO (igual ao vídeo: Lv 67 0/30 e $34 no começo)
+----------------------------------------------------------------------
+local CONFIG = {
+	StartMoney = 34,
+	StartLevel = 67,
+	XPNeeded = 30,
+	TreeCount = 30,
+	TreeHP = 5,
+	TreeRespawn = 8,
+	TrunkWidth = 2.6,
+	SwingCooldown = 0.6,
+	HitRange = 11,
+	QuestGoal = 10,
+	QuestMoney = 50,
+	QuestXP = 10,
+}
+
+local AXES = {
+	{ Name = "Machado de Madeira", Damage = 1, Price = 0,   Handle = Color3.fromRGB(212, 168, 104), Head = Color3.fromRGB(200, 130, 55) },
+	{ Name = "Machado de Pedra",   Damage = 2, Price = 60,  Handle = Color3.fromRGB(212, 168, 104), Head = Color3.fromRGB(125, 125, 132) },
+	{ Name = "Machado de Ferro",   Damage = 3, Price = 200, Handle = Color3.fromRGB(150, 105, 60),  Head = Color3.fromRGB(195, 200, 210) },
+}
+
+local RANKS = {
+	{ Min = 0,   Name = "Novato" },
+	{ Min = 50,  Name = "Lenhador" },
+	{ Min = 200, Name = "Mestre Lenhador" },
+	{ Min = 500, Name = "Lenda" },
+}
+
+local STUDS_TEXTURE = "rbxassetid://6372755229" -- textura padrão do Baseplate
+
+----------------------------------------------------------------------
+-- ILUMINAÇÃO (céu claro, sombras longas azuladas)
+----------------------------------------------------------------------
+Lighting.ClockTime = 15.3
+Lighting.Brightness = 3
+Lighting.GeographicLatitude = 30
+Lighting.Ambient = Color3.fromRGB(70, 76, 98)
+Lighting.OutdoorAmbient = Color3.fromRGB(112, 122, 150)
+Lighting.GlobalShadows = true
+if not Lighting:FindFirstChildOfClass("Sky") then
+	Instance.new("Sky").Parent = Lighting
+end
+local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+atmosphere.Density = 0.3
+atmosphere.Offset = 0.25
+atmosphere.Color = Color3.fromRGB(199, 215, 235)
+atmosphere.Decay = Color3.fromRGB(106, 112, 125)
+atmosphere.Glare = 0
+atmosphere.Haze = 1
+atmosphere.Parent = Lighting
+
+----------------------------------------------------------------------
+-- REMOTES
+----------------------------------------------------------------------
+local remotes = Instance.new("Folder")
+remotes.Name = "Remotes"
+remotes.Parent = RS
+
+local buyAxe = Instance.new("RemoteFunction")
+buyAxe.Name = "BuyAxe"
+buyAxe.Parent = remotes
+
+local claimQuest = Instance.new("RemoteFunction")
+claimQuest.Name = "ClaimQuest"
+claimQuest.Parent = remotes
+
+----------------------------------------------------------------------
+-- DADOS DO JOGADOR (atributos + DataStore protegido por pcall)
+----------------------------------------------------------------------
+local store
+if DSS then
+	pcall(function()
+		store = DSS:GetDataStore("HarvestLegendsX_v1")
+	end)
+end
+
+local SAVED = { "Money", "Level", "XP", "Wood", "TreesCut", "Axe", "QuestProgress" }
+
+local function loadData(plr)
+	local data
+	if store then
+		local ok, res = pcall(function()
+			return store:GetAsync("u_" .. plr.UserId)
+		end)
+		if ok then
+			data = res
+		end
+	end
+	data = data or {}
+	plr:SetAttribute("Money", data.Money or CONFIG.StartMoney)
+	plr:SetAttribute("Level", data.Level or CONFIG.StartLevel)
+	plr:SetAttribute("XP", data.XP or 0)
+	plr:SetAttribute("XPNeeded", CONFIG.XPNeeded)
+	plr:SetAttribute("Wood", data.Wood or 0)
+	plr:SetAttribute("TreesCut", data.TreesCut or 0)
+	plr:SetAttribute("Axe", data.Axe or 1)
+	plr:SetAttribute("QuestProgress", data.QuestProgress or 0)
+end
+
+local function saveData(plr)
+	if not store then
+		return
+	end
+	local data = {}
+	for _, key in ipairs(SAVED) do
+		data[key] = plr:GetAttribute(key)
+	end
+	pcall(function()
+		store:SetAsync("u_" .. plr.UserId, data)
+	end)
+end
+
+local function addXP(plr, amount)
+	local xp = (plr:GetAttribute("XP") or 0) + amount
+	local lvl = plr:GetAttribute("Level") or 1
+	while xp >= CONFIG.XPNeeded do
+		xp -= CONFIG.XPNeeded
+		lvl += 1
+	end
+	plr:SetAttribute("XP", xp)
+	plr:SetAttribute("Level", lvl)
+end
+
+local function rankFor(cut)
+	local name = RANKS[1].Name
+	for _, r in ipairs(RANKS) do
+		if cut >= r.Min then
+			name = r.Name
+		end
+	end
+	return name
+end
+
+----------------------------------------------------------------------
+-- MAPA: spawn com estrela preta + árvores
+----------------------------------------------------------------------
+-- O arquivo já traz SpawnLocation, árvores (Workspace.Trees) e Baseplate.
+-- Se algo faltar (ex.: importador que descarta objetos), é recriado aqui.
+local TRUNK_COLOR = Color3.fromRGB(205, 150, 75)
+local LEAF_COLOR = Color3.fromRGB(95, 178, 92)
+
+local function inlet(part)
+	part.TopSurface = Enum.SurfaceType.Inlet
+	part.BottomSurface = Enum.SurfaceType.Inlet
+	part.LeftSurface = Enum.SurfaceType.Inlet
+	part.RightSurface = Enum.SurfaceType.Inlet
+	part.FrontSurface = Enum.SurfaceType.Inlet
+	part.BackSurface = Enum.SurfaceType.Inlet
+end
+
+local function buildTree(base)
+	local model = Instance.new("Model")
+	model.Name = "Tree"
+
+	local trunk = Instance.new("Part")
+	trunk.Name = "Trunk"
+	trunk.Size = Vector3.new(3, 12, 3)
+	trunk.Position = base + Vector3.new(0, 6, 0)
+	trunk.Anchored = true
+	trunk.Color = TRUNK_COLOR
+	inlet(trunk)
+	trunk.Parent = model
+
+	local leaves = Instance.new("Part")
+	leaves.Name = "Leaves"
+	leaves.Size = Vector3.new(8, 7, 8)
+	leaves.Position = base + Vector3.new(0, 15, 0)
+	leaves.Anchored = true
+	leaves.Color = LEAF_COLOR
+	inlet(leaves)
+	leaves.Parent = model
+
+	return model
+end
+
+if not Workspace:FindFirstChild("Baseplate") then
+	local bp = Instance.new("Part")
+	bp.Name = "Baseplate"
+	bp.Size = Vector3.new(2048, 20, 2048)
+	bp.Position = Vector3.new(0, -10, 0)
+	bp.Anchored = true
+	bp.Color = Color3.fromRGB(99, 102, 115)
+	bp.Parent = Workspace
+end
+
+local pad = Workspace:FindFirstChild("SpawnLocation")
+if not pad then
+	pad = Instance.new("SpawnLocation")
+	pad.Name = "SpawnLocation"
+	pad.Size = Vector3.new(16, 1, 16)
+	pad.Position = Vector3.new(0, 0.5, 0)
+	pad.Anchored = true
+	pad.Neutral = true
+	pad.Duration = 0
+	pad.Color = Color3.fromRGB(232, 234, 240)
+	pad.Material = Enum.Material.SmoothPlastic
+	pad.Parent = Workspace
+end
+
+local treesFolder = Workspace:FindFirstChild("Trees")
+if not treesFolder then
+	treesFolder = Instance.new("Folder")
+	treesFolder.Name = "Trees"
+	treesFolder.Parent = Workspace
+end
+
+if #treesFolder:GetChildren() == 0 then
+	local rng = Random.new(1337)
+	local placed = {}
+	local tries = 0
+	while #placed < CONFIG.TreeCount and tries < 2000 do
+		tries += 1
+		local ang = rng:NextNumber(0, math.pi * 2)
+		local radius = rng:NextNumber(18, 120)
+		local pos = Vector3.new(math.cos(ang) * radius, 0, math.sin(ang) * radius)
+		local ok = true
+		for _, other in ipairs(placed) do
+			if (other - pos).Magnitude < 16 then
+				ok = false
+				break
+			end
+		end
+		if ok then
+			table.insert(placed, pos)
+			buildTree(pos).Parent = treesFolder
+		end
+	end
+end
+
+local templates = {}
+
+local function initTree(tree)
+	local trunk = tree:FindFirstChild("Trunk")
+	local leaves = tree:FindFirstChild("Leaves")
+	if not trunk or not leaves then
+		return
+	end
+	trunk.Anchored = true
+	leaves.Anchored = true
+	trunk:SetAttribute("OrigColor", trunk.Color)
+	leaves:SetAttribute("OrigColor", leaves.Color)
+	local base = trunk.Position - Vector3.new(0, trunk.Size.Y / 2, 0)
+	tree:SetAttribute("HP", CONFIG.TreeHP)
+	tree:SetAttribute("Base", base)
+	tree:SetAttribute("Fallen", false)
+	templates[tree] = tree:Clone()
+end
+
+for _, tree in ipairs(treesFolder:GetChildren()) do
+	initTree(tree)
+end
+
+----------------------------------------------------------------------
+-- EFEITOS
+----------------------------------------------------------------------
+local function pixels(pos)
+	for _ = 1, 10 do
+		local p = Instance.new("Part")
+		local sz = math.random(5, 10) / 10
+		p.Size = Vector3.new(sz, sz, sz)
+		p.Color = Color3.new(1, 1, 1)
+		p.Material = Enum.Material.SmoothPlastic
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = false
+		p.CFrame = CFrame.new(pos)
+		p.Parent = Workspace
+		p.AssemblyLinearVelocity = Vector3.new(math.random(-12, 12), math.random(8, 18), math.random(-12, 12))
+		Debris:AddItem(p, 0.6)
+	end
+end
+
+local RED = Color3.fromRGB(235, 20, 20)
+
+local function flash(tree)
+	for _, name in ipairs({ "Trunk", "Leaves" }) do
+		local p = tree:FindFirstChild(name)
+		if p then
+			p.Color = RED
+		end
+	end
+	task.delay(0.15, function()
+		if not tree.Parent then
+			return
+		end
+		for _, name in ipairs({ "Trunk", "Leaves" }) do
+			local p = tree:FindFirstChild(name)
+			if p then
+				p.Color = p:GetAttribute("OrigColor")
+			end
+		end
+	end)
+end
+
+----------------------------------------------------------------------
+-- CORTAR / DERRUBAR ÁRVORE
+----------------------------------------------------------------------
+local function fellTree(plr, tree)
+	if tree:GetAttribute("Fallen") then
+		return
+	end
+	tree:SetAttribute("Fallen", true)
+
+	local base = tree:GetAttribute("Base")
+	local template = templates[tree]
+	templates[tree] = nil
+	local width = tree.Trunk.Size.X
+
+	plr:SetAttribute("Wood", (plr:GetAttribute("Wood") or 0) + 3)
+	plr:SetAttribute("TreesCut", (plr:GetAttribute("TreesCut") or 0) + 1)
+	plr:SetAttribute("QuestProgress", math.min(CONFIG.QuestGoal, (plr:GetAttribute("QuestProgress") or 0) + 1))
+
+	local dir = Vector3.new(1, 0, 0)
+	local root = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+	if root then
+		local d = Vector3.new(base.X - root.Position.X, 0, base.Z - root.Position.Z)
+		if d.Magnitude > 0.1 then
+			dir = d.Unit
+		end
+	end
+
+	local origin = base + dir * (width / 2)
+	local baseCF = CFrame.lookAt(origin, origin + dir)
+	local parts = { tree.Trunk, tree.Leaves }
+	local rel = {}
+	for i, p in ipairs(parts) do
+		rel[i] = baseCF:ToObjectSpace(p.CFrame)
+	end
+
+	local nv = Instance.new("NumberValue")
+	nv.Parent = tree
+	nv.Changed:Connect(function(v)
+		for i, p in ipairs(parts) do
+			p.CFrame = baseCF * CFrame.Angles(math.rad(-v), 0, 0) * rel[i]
+		end
+	end)
+	local tw = TS:Create(nv, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Value = 90 })
+	tw:Play()
+	tw.Completed:Wait()
+	nv:Destroy()
+
+	task.wait(2.5)
+
+	local fade = TweenInfo.new(0.5)
+	for _, d in ipairs(tree:GetDescendants()) do
+		if d:IsA("BasePart") or d:IsA("Texture") then
+			TS:Create(d, fade, { Transparency = 1 }):Play()
+		end
+	end
+	task.wait(0.55)
+	tree:Destroy()
+
+	task.wait(CONFIG.TreeRespawn)
+	if template then
+		local fresh = template:Clone()
+		templates[fresh] = template
+		fresh.Parent = treesFolder
+	end
+end
+
+local function hitTree(plr, tree, dmg)
+	if tree:GetAttribute("Fallen") then
+		return
+	end
+	local hp = tree:GetAttribute("HP") - dmg
+	tree:SetAttribute("HP", hp)
+	plr:SetAttribute("Money", (plr:GetAttribute("Money") or 0) + dmg)
+
+	flash(tree)
+	local base = tree:GetAttribute("Base")
+	local root = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+	local toward = Vector3.new(0, 0, 0)
+	if root then
+		local d = Vector3.new(root.Position.X - base.X, 0, root.Position.Z - base.Z)
+		if d.Magnitude > 0.1 then
+			toward = d.Unit * 1.8
+		end
+	end
+	pixels(base + Vector3.new(0, 5, 0) + toward)
+
+	if hp <= 0 then
+		task.spawn(fellTree, plr, tree)
+	end
+end
+
+local function findTree(char)
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return nil
+	end
+	local best, bestDist
+	local look = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
+	for _, tree in ipairs(treesFolder:GetChildren()) do
+		if not tree:GetAttribute("Fallen") then
+			local base = tree:GetAttribute("Base")
+			local delta = Vector3.new(base.X - root.Position.X, 0, base.Z - root.Position.Z)
+			local d = delta.Magnitude
+			if d <= CONFIG.HitRange then
+				if d < 3 or look.Magnitude == 0 or delta.Unit:Dot(look.Unit) > 0.2 then
+					if not bestDist or d < bestDist then
+						best, bestDist = tree, d
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
+----------------------------------------------------------------------
+-- MACHADO
+----------------------------------------------------------------------
+local lastSwing = {}
+
+local function makeAxe(plr)
+	local tier = plr:GetAttribute("Axe") or 1
+	local def = AXES[tier] or AXES[1]
+
+	local tool = Instance.new("Tool")
+	tool.Name = def.Name
+	tool.CanBeDropped = false
+	tool.RequiresHandle = true
+	tool.GripPos = Vector3.new(0, -0.8, 0)
+	tool:SetAttribute("IsAxe", true)
+
+	local handle = Instance.new("Part")
+	handle.Name = "Handle"
+	handle.Size = Vector3.new(0.35, 2.4, 0.35)
+	handle.Color = def.Handle
+	handle.Material = Enum.Material.SmoothPlastic
+	handle.CanCollide = false
+	handle.Parent = tool
+
+	local head = Instance.new("Part")
+	head.Name = "Head"
+	head.Size = Vector3.new(0.9, 0.9, 0.5)
+	head.Color = def.Head
+	head.Material = Enum.Material.SmoothPlastic
+	head.CanCollide = false
+	head.Massless = true
+	head.CFrame = handle.CFrame * CFrame.new(0.2, 1.0, 0)
+	head.Parent = tool
+
+	local weld = Instance.new("Weld")
+	weld.Part0 = handle
+	weld.Part1 = head
+	weld.C0 = CFrame.new(0.2, 1.0, 0)
+	weld.Parent = handle
+
+	tool.Activated:Connect(function()
+		local char = tool.Parent
+		if not char or not char:IsA("Model") then
+			return
+		end
+		local now = os.clock()
+		if lastSwing[plr] and now - lastSwing[plr] < CONFIG.SwingCooldown then
+			return
+		end
+		lastSwing[plr] = now
+
+		local anim = Instance.new("StringValue")
+		anim.Name = "toolanim"
+		anim.Value = "Slash"
+		anim.Parent = tool
+
+		task.delay(0.25, function()
+			if not char.Parent then
+				return
+			end
+			local tree = findTree(char)
+			if tree then
+				hitTree(plr, tree, def.Damage)
+			end
+		end)
+	end)
+
+	return tool
+end
+
+local function giveAxe(plr, equip)
+	local containers = { plr:FindFirstChildOfClass("Backpack"), plr.Character }
+	for _, c in ipairs(containers) do
+		if c then
+			for _, t in ipairs(c:GetChildren()) do
+				if t:IsA("Tool") and t:GetAttribute("IsAxe") then
+					t:Destroy()
+				end
+			end
+		end
+	end
+	local backpack = plr:FindFirstChildOfClass("Backpack")
+	if not backpack then
+		return
+	end
+	local tool = makeAxe(plr)
+	tool.Parent = backpack
+	if equip and plr.Character then
+		local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum:EquipTool(tool)
+		end
+	end
+end
+
+buyAxe.OnServerInvoke = function(plr, tier)
+	if typeof(tier) ~= "number" then
+		return false, "Pedido inválido"
+	end
+	tier = math.floor(tier)
+	local def = AXES[tier]
+	if not def then
+		return false, "Machado inválido"
+	end
+	local cur = plr:GetAttribute("Axe") or 1
+	if tier <= cur then
+		return false, "Você já tem esse machado"
+	end
+	if tier ~= cur + 1 then
+		return false, "Compre o machado anterior primeiro"
+	end
+	local money = plr:GetAttribute("Money") or 0
+	if money < def.Price then
+		return false, "Dinheiro insuficiente"
+	end
+	plr:SetAttribute("Money", money - def.Price)
+	plr:SetAttribute("Axe", tier)
+	giveAxe(plr, true)
+	return true, "Você comprou o " .. def.Name .. "!"
+end
+
+claimQuest.OnServerInvoke = function(plr)
+	local prog = plr:GetAttribute("QuestProgress") or 0
+	if prog < CONFIG.QuestGoal then
+		return false, "Missão ainda não concluída"
+	end
+	plr:SetAttribute("QuestProgress", 0)
+	plr:SetAttribute("Money", (plr:GetAttribute("Money") or 0) + CONFIG.QuestMoney)
+	addXP(plr, CONFIG.QuestXP)
+	return true, "Recompensa: $" .. CONFIG.QuestMoney .. " e " .. CONFIG.QuestXP .. " XP!"
+end
+
+----------------------------------------------------------------------
+-- PERSONAGEM: visual noob + nametag "Level / Nome / Rank"
+----------------------------------------------------------------------
+local function applyNoob(char)
+	local bc = char:FindFirstChildOfClass("BodyColors")
+	if not bc then
+		bc = Instance.new("BodyColors")
+		bc.Parent = char
+	end
+	local yellow = Color3.fromRGB(245, 205, 48)
+	local blue = Color3.fromRGB(13, 105, 172)
+	local green = Color3.fromRGB(40, 127, 71)
+	bc.HeadColor3 = yellow
+	bc.LeftArmColor3 = yellow
+	bc.RightArmColor3 = yellow
+	bc.TorsoColor3 = blue
+	bc.LeftLegColor3 = green
+	bc.RightLegColor3 = green
+	for _, d in ipairs(char:GetChildren()) do
+		if d:IsA("Shirt") or d:IsA("Pants") or d:IsA("ShirtGraphic") or d:IsA("Accessory") then
+			d:Destroy()
+		end
+	end
+end
+
+local function makeNameTag(plr, char)
+	local head = char:WaitForChild("Head", 5)
+	if not head then
+		return
+	end
+	local old = head:FindFirstChild("NameTag")
+	if old then
+		old:Destroy()
+	end
+
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "NameTag"
+	bb.Adornee = head
+	bb.Size = UDim2.new(0, 140, 0, 54)
+	bb.StudsOffset = Vector3.new(0, 2.3, 0)
+	bb.MaxDistance = 120
+	bb.AlwaysOnTop = false
+	bb.Parent = head
+
+	local function line(order, font, size)
+		local l = Instance.new("TextLabel")
+		l.BackgroundTransparency = 1
+		l.Size = UDim2.new(1, 0, 0, 18)
+		l.Position = UDim2.new(0, 0, 0, (order - 1) * 17)
+		l.Font = font
+		l.TextSize = size
+		l.TextColor3 = Color3.new(1, 1, 1)
+		l.TextStrokeColor3 = Color3.new(0, 0, 0)
+		l.TextStrokeTransparency = 0.3
+		l.Parent = bb
+		return l
+	end
+
+	local lvl = line(1, Enum.Font.GothamBold, 12)
+	local nm = line(2, Enum.Font.GothamBold, 13)
+	local rk = line(3, Enum.Font.GothamBold, 12)
+	nm.Text = plr.Name
+
+	local function refresh()
+		lvl.Text = "Level " .. tostring(plr:GetAttribute("Level") or 1)
+		rk.Text = rankFor(plr:GetAttribute("TreesCut") or 0)
+	end
+	refresh()
+	plr:GetAttributeChangedSignal("Level"):Connect(refresh)
+	plr:GetAttributeChangedSignal("TreesCut"):Connect(refresh)
+end
+
+local function onCharacter(plr, char)
+	local hum = char:WaitForChild("Humanoid")
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	applyNoob(char)
+	task.spawn(makeNameTag, plr, char)
+	plr.CharacterAppearanceLoaded:Connect(function(c)
+		if c == char then
+			applyNoob(char)
+		end
+	end)
+	task.wait()
+	giveAxe(plr, true)
+end
+
+local function onPlayer(plr)
+	loadData(plr)
+	plr.CharacterAdded:Connect(function(char)
+		onCharacter(plr, char)
+	end)
+	if plr.Character then
+		task.spawn(onCharacter, plr, plr.Character)
+	end
+end
+
+Players.PlayerAdded:Connect(onPlayer)
+for _, p in ipairs(Players:GetPlayers()) do
+	task.spawn(onPlayer, p)
+end
+
+Players.PlayerRemoving:Connect(function(plr)
+	lastSwing[plr] = nil
+	saveData(plr)
+end)
+
+pcall(function()
+	game:BindToClose(function()
+		for _, p in ipairs(Players:GetPlayers()) do
+			saveData(p)
+		end
+	end)
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(60)
+		for _, p in ipairs(Players:GetPlayers()) do
+			saveData(p)
+		end
+	end
+end)
+]]></ProtectedString></Properties></Item></Item>
+<Item class="StarterGui" referent="RBX0000008B"><Properties><string name="Name">StarterGui</string></Properties><Item class="ScreenGui" referent="RBX0000001C"><Properties><string name="Name">HUD</string><bool name="ResetOnSpawn">false</bool><bool name="IgnoreGuiInset">true</bool><token name="ZIndexBehavior">1</token></Properties><Item class="ImageButton" referent="RBX00000004"><Properties><string name="Name">SettingsButton</string><UDim2 name="Position"><XS>0.024</XS><XO>0</XO><YS>0.385</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>0</XO><YS>0.09</YS><YO>0</YO></UDim2><Color3 name="BackgroundColor3"><R>0.08627</R><G>0.08627</G><B>0.10588</B></Color3><float name="BackgroundTransparency">0.1</float><float name="BorderSizePixel">0</float><bool name="AutoButtonColor">true</bool></Properties><Item class="UICorner" referent="RBX00000000"><Properties><string name="Name">Corner</string><UDim name="CornerRadius"><S>0</S><O>4</O></UDim></Properties></Item><Item class="UIStroke" referent="RBX00000001"><Properties><string name="Name">Stroke</string><Color3 name="Color"><R>0.00000</R><G>0.00000</G><B>0.00000</B></Color3><float name="Thickness">1.5</float><float name="Transparency">0.35</float><token name="ApplyStrokeMode">1</token></Properties></Item><Item class="UIAspectRatio" referent="RBX00000002"><Properties><string name="Name">Ratio</string><float name="AspectRatio">1</float><token name="DominantAxis">1</token></Properties></Item><Item class="ImageLabel" referent="RBX00000003"><Properties><string name="Name">Icon</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0.82</XS><XO>0</XO><YS>0.82</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><float name="BorderSizePixel">0</float><token name="ScaleType">3</token></Properties></Item></Item><Item class="ImageButton" referent="RBX00000009"><Properties><string name="Name">BagButton</string><UDim2 name="Position"><XS>0.024</XS><XO>0</XO><YS>0.483</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>0</XO><YS>0.09</YS><YO>0</YO></UDim2><Color3 name="BackgroundColor3"><R>0.08627</R><G>0.08627</G><B>0.10588</B></Color3><float name="BackgroundTransparency">0.1</float><float name="BorderSizePixel">0</float><bool name="AutoButtonColor">true</bool></Properties><Item class="UICorner" referent="RBX00000005"><Properties><string name="Name">Corner</string><UDim name="CornerRadius"><S>0</S><O>4</O></UDim></Properties></Item><Item class="UIStroke" referent="RBX00000006"><Properties><string name="Name">Stroke</string><Color3 name="Color"><R>0.00000</R><G>0.00000</G><B>0.00000</B></Color3><float name="Thickness">1.5</float><float name="Transparency">0.35</float><token name="ApplyStrokeMode">1</token></Properties></Item><Item class="UIAspectRatio" referent="RBX00000007"><Properties><string name="Name">Ratio</string><float name="AspectRatio">1</float><token name="DominantAxis">1</token></Properties></Item><Item class="ImageLabel" referent="RBX00000008"><Properties><string name="Name">Icon</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0.82</XS><XO>0</XO><YS>0.82</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><float name="BorderSizePixel">0</float><token name="ScaleType">3</token></Properties></Item></Item><Item class="ImageButton" referent="RBX0000000E"><Properties><string name="Name">QuestsButton</string><UDim2 name="Position"><XS>0.024</XS><XO>0</XO><YS>0.582</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>0</XO><YS>0.09</YS><YO>0</YO></UDim2><Color3 name="BackgroundColor3"><R>0.08627</R><G>0.08627</G><B>0.10588</B></Color3><float name="BackgroundTransparency">0.1</float><float name="BorderSizePixel">0</float><bool name="AutoButtonColor">true</bool></Properties><Item class="UICorner" referent="RBX0000000A"><Properties><string name="Name">Corner</string><UDim name="CornerRadius"><S>0</S><O>4</O></UDim></Properties></Item><Item class="UIStroke" referent="RBX0000000B"><Properties><string name="Name">Stroke</string><Color3 name="Color"><R>0.00000</R><G>0.00000</G><B>0.00000</B></Color3><float name="Thickness">1.5</float><float name="Transparency">0.35</float><token name="ApplyStrokeMode">1</token></Properties></Item><Item class="UIAspectRatio" referent="RBX0000000C"><Properties><string name="Name">Ratio</string><float name="AspectRatio">1</float><token name="DominantAxis">1</token></Properties></Item><Item class="ImageLabel" referent="RBX0000000D"><Properties><string name="Name">Icon</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0.82</XS><XO>0</XO><YS>0.82</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><float name="BorderSizePixel">0</float><token name="ScaleType">3</token></Properties></Item></Item><Item class="ImageButton" referent="RBX00000013"><Properties><string name="Name">ShopButton</string><UDim2 name="Position"><XS>0.024</XS><XO>0</XO><YS>0.676</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>0</XO><YS>0.09</YS><YO>0</YO></UDim2><Color3 name="BackgroundColor3"><R>0.08627</R><G>0.08627</G><B>0.10588</B></Color3><float name="BackgroundTransparency">0.1</float><float name="BorderSizePixel">0</float><bool name="AutoButtonColor">true</bool></Properties><Item class="UICorner" referent="RBX0000000F"><Properties><string name="Name">Corner</string><UDim name="CornerRadius"><S>0</S><O>4</O></UDim></Properties></Item><Item class="UIStroke" referent="RBX00000010"><Properties><string name="Name">Stroke</string><Color3 name="Color"><R>0.00000</R><G>0.00000</G><B>0.00000</B></Color3><float name="Thickness">1.5</float><float name="Transparency">0.35</float><token name="ApplyStrokeMode">1</token></Properties></Item><Item class="UIAspectRatio" referent="RBX00000011"><Properties><string name="Name">Ratio</string><float name="AspectRatio">1</float><token name="DominantAxis">1</token></Properties></Item><Item class="ImageLabel" referent="RBX00000012"><Properties><string name="Name">Icon</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0.82</XS><XO>0</XO><YS>0.82</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><float name="BorderSizePixel">0</float><token name="ScaleType">3</token></Properties></Item></Item><Item class="TextLabel" referent="RBX00000014"><Properties><string name="Name">LevelLabel</string><UDim2 name="Position"><XS>0.065</XS><XO>0</XO><YS>0.805</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0.14</XS><XO>0</XO><YS>0.05</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><string name="Text">Lv 67 0/30</string><bool name="TextScaled">true</bool><Color3 name="TextColor3"><R>1.00000</R><G>1.00000</G><B>1.00000</B></Color3><Color3 name="TextStrokeColor3"><R>0.00000</R><G>0.00000</G><B>0.00000</B></Color3><float name="TextStrokeTransparency">0.2</float><token name="TextXAlignment">0</token></Properties></Item><Item class="ImageLabel" referent="RBX00000016"><Properties><string name="Name">Coin</string><UDim2 name="Position"><XS>0.059</XS><XO>0</XO><YS>0.865</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>0</XO><YS>0.12</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><float name="BorderSizePixel">0</float><token name="ScaleType">3</token></Properties><Item class="UIAspectRatio" referent="RBX00000015"><Properties><string name="Name">Ratio</string><float name="AspectRatio">1</float><token name="DominantAxis">1</token></Properties></Item></Item><Item class="TextLabel" referent="RBX00000017"><Properties><string name="Name">MoneyLabel</string><UDim2 name="Position"><XS>0.124</XS><XO>0</XO><YS>0.89</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0.2</XS><XO>0</XO><YS>0.075</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><string name="Text">$34</string><bool name="TextScaled">true</bool><Color3 name="TextColor3"><R>1.00000</R><G>0.81569</G><B>0.20392</B></Color3><Color3 name="TextStrokeColor3"><R>0.36078</R><G>0.20392</G><B>0.00000</B></Color3><float name="TextStrokeTransparency">0</float><token name="TextXAlignment">0</token></Properties></Item><Item class="ImageButton" referent="RBX0000001B"><Properties><string name="Name">Slot1</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>1</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.976</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0</XS><XO>0</XO><YS>0.146</YS><YO>0</YO></UDim2><Color3 name="BackgroundColor3"><R>1.00000</R><G>1.00000</G><B>1.00000</B></Color3><float name="BorderSizePixel">0</float><bool name="AutoButtonColor">false</bool></Properties><Item class="UIStroke" referent="RBX00000018"><Properties><string name="Name">Stroke</string><Color3 name="Color"><R>0.33725</R><G>0.54902</G><B>0.92157</B></Color3><float name="Thickness">4</float><token name="ApplyStrokeMode">1</token></Properties></Item><Item class="UIAspectRatio" referent="RBX00000019"><Properties><string name="Name">Ratio</string><float name="AspectRatio">1</float><token name="DominantAxis">1</token></Properties></Item><Item class="ImageLabel" referent="RBX0000001A"><Properties><string name="Name">Icon</string><Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2><UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2><UDim2 name="Size"><XS>0.86</XS><XO>0</XO><YS>0.86</YS><YO>0</YO></UDim2><float name="BackgroundTransparency">1</float><float name="BorderSizePixel">0</float><token name="ScaleType">3</token></Properties></Item></Item></Item></Item>
+<Item class="StarterPack" referent="RBX0000008C"><Properties><string name="Name">StarterPack</string></Properties></Item>
+<Item class="StarterPlayer" referent="RBX0000008D"><Properties><string name="Name">StarterPlayer</string><float name="CameraMaxZoomDistance">40</float></Properties>
+<Item class="StarterPlayerScripts" referent="RBX0000008E"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX0000008F"><Properties><string name="Name">HUDClient</string><bool name="Disabled">false</bool><ProtectedString name="Source"><![CDATA[-- HARVEST LEGENDS X  |  LocalScript do HUD
+local Players = game:GetService("Players")
+local TS = game:GetService("TweenService")
+local RS = game:GetService("ReplicatedStorage")
+local UIS = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+local Lighting = game:GetService("Lighting")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local SPEC = {
+	{
+		path = "HUD",
+		class = "ScreenGui",
+		name = "HUD",
+		props = {
+			ResetOnSpawn = false,
+			IgnoreGuiInset = true,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+		},
+	},
+	{
+		path = "HUD/SettingsButton",
+		class = "ImageButton",
+		name = "SettingsButton",
+		props = {
+			Position = UDim2.new(0.024,0,0.385,0),
+			Size = UDim2.new(0,0,0.09,0),
+			BackgroundColor3 = Color3.fromRGB(22,22,27),
+			BackgroundTransparency = 0.1,
+			BorderSizePixel = 0,
+			AutoButtonColor = true,
+		},
+	},
+	{
+		path = "HUD/SettingsButton/Corner",
+		class = "UICorner",
+		name = "Corner",
+		props = {
+			CornerRadius = UDim.new(0,4),
+		},
+	},
+	{
+		path = "HUD/SettingsButton/Stroke",
+		class = "UIStroke",
+		name = "Stroke",
+		props = {
+			Color = Color3.fromRGB(0,0,0),
+			Thickness = 1.5,
+			Transparency = 0.35,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		},
+	},
+	{
+		path = "HUD/SettingsButton/Ratio",
+		class = "UIAspectRatio",
+		name = "Ratio",
+		props = {
+			AspectRatio = 1,
+			DominantAxis = Enum.DominantAxis.Height,
+		},
+	},
+	{
+		path = "HUD/SettingsButton/Icon",
+		class = "ImageLabel",
+		name = "Icon",
+		props = {
+			AnchorPoint = Vector2.new(0.5,0.5),
+			Position = UDim2.new(0.5,0,0.5,0),
+			Size = UDim2.new(0.82,0,0.82,0),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ScaleType = Enum.ScaleType.Fit,
+		},
+	},
+	{
+		path = "HUD/BagButton",
+		class = "ImageButton",
+		name = "BagButton",
+		props = {
+			Position = UDim2.new(0.024,0,0.483,0),
+			Size = UDim2.new(0,0,0.09,0),
+			BackgroundColor3 = Color3.fromRGB(22,22,27),
+			BackgroundTransparency = 0.1,
+			BorderSizePixel = 0,
+			AutoButtonColor = true,
+		},
+	},
+	{
+		path = "HUD/BagButton/Corner",
+		class = "UICorner",
+		name = "Corner",
+		props = {
+			CornerRadius = UDim.new(0,4),
+		},
+	},
+	{
+		path = "HUD/BagButton/Stroke",
+		class = "UIStroke",
+		name = "Stroke",
+		props = {
+			Color = Color3.fromRGB(0,0,0),
+			Thickness = 1.5,
+			Transparency = 0.35,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		},
+	},
+	{
+		path = "HUD/BagButton/Ratio",
+		class = "UIAspectRatio",
+		name = "Ratio",
+		props = {
+			AspectRatio = 1,
+			DominantAxis = Enum.DominantAxis.Height,
+		},
+	},
+	{
+		path = "HUD/BagButton/Icon",
+		class = "ImageLabel",
+		name = "Icon",
+		props = {
+			AnchorPoint = Vector2.new(0.5,0.5),
+			Position = UDim2.new(0.5,0,0.5,0),
+			Size = UDim2.new(0.82,0,0.82,0),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ScaleType = Enum.ScaleType.Fit,
+		},
+	},
+	{
+		path = "HUD/QuestsButton",
+		class = "ImageButton",
+		name = "QuestsButton",
+		props = {
+			Position = UDim2.new(0.024,0,0.582,0),
+			Size = UDim2.new(0,0,0.09,0),
+			BackgroundColor3 = Color3.fromRGB(22,22,27),
+			BackgroundTransparency = 0.1,
+			BorderSizePixel = 0,
+			AutoButtonColor = true,
+		},
+	},
+	{
+		path = "HUD/QuestsButton/Corner",
+		class = "UICorner",
+		name = "Corner",
+		props = {
+			CornerRadius = UDim.new(0,4),
+		},
+	},
+	{
+		path = "HUD/QuestsButton/Stroke",
+		class = "UIStroke",
+		name = "Stroke",
+		props = {
+			Color = Color3.fromRGB(0,0,0),
+			Thickness = 1.5,
+			Transparency = 0.35,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		},
+	},
+	{
+		path = "HUD/QuestsButton/Ratio",
+		class = "UIAspectRatio",
+		name = "Ratio",
+		props = {
+			AspectRatio = 1,
+			DominantAxis = Enum.DominantAxis.Height,
+		},
+	},
+	{
+		path = "HUD/QuestsButton/Icon",
+		class = "ImageLabel",
+		name = "Icon",
+		props = {
+			AnchorPoint = Vector2.new(0.5,0.5),
+			Position = UDim2.new(0.5,0,0.5,0),
+			Size = UDim2.new(0.82,0,0.82,0),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ScaleType = Enum.ScaleType.Fit,
+		},
+	},
+	{
+		path = "HUD/ShopButton",
+		class = "ImageButton",
+		name = "ShopButton",
+		props = {
+			Position = UDim2.new(0.024,0,0.676,0),
+			Size = UDim2.new(0,0,0.09,0),
+			BackgroundColor3 = Color3.fromRGB(22,22,27),
+			BackgroundTransparency = 0.1,
+			BorderSizePixel = 0,
+			AutoButtonColor = true,
+		},
+	},
+	{
+		path = "HUD/ShopButton/Corner",
+		class = "UICorner",
+		name = "Corner",
+		props = {
+			CornerRadius = UDim.new(0,4),
+		},
+	},
+	{
+		path = "HUD/ShopButton/Stroke",
+		class = "UIStroke",
+		name = "Stroke",
+		props = {
+			Color = Color3.fromRGB(0,0,0),
+			Thickness = 1.5,
+			Transparency = 0.35,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		},
+	},
+	{
+		path = "HUD/ShopButton/Ratio",
+		class = "UIAspectRatio",
+		name = "Ratio",
+		props = {
+			AspectRatio = 1,
+			DominantAxis = Enum.DominantAxis.Height,
+		},
+	},
+	{
+		path = "HUD/ShopButton/Icon",
+		class = "ImageLabel",
+		name = "Icon",
+		props = {
+			AnchorPoint = Vector2.new(0.5,0.5),
+			Position = UDim2.new(0.5,0,0.5,0),
+			Size = UDim2.new(0.82,0,0.82,0),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ScaleType = Enum.ScaleType.Fit,
+		},
+	},
+	{
+		path = "HUD/LevelLabel",
+		class = "TextLabel",
+		name = "LevelLabel",
+		props = {
+			Position = UDim2.new(0.065,0,0.805,0),
+			Size = UDim2.new(0.14,0,0.05,0),
+			BackgroundTransparency = 1,
+			Text = "Lv 67 0/30",
+			TextScaled = true,
+			TextColor3 = Color3.fromRGB(255,255,255),
+			TextStrokeColor3 = Color3.fromRGB(0,0,0),
+			TextStrokeTransparency = 0.2,
+			TextXAlignment = Enum.TextXAlignment.Left,
+		},
+	},
+	{
+		path = "HUD/Coin",
+		class = "ImageLabel",
+		name = "Coin",
+		props = {
+			Position = UDim2.new(0.059,0,0.865,0),
+			Size = UDim2.new(0,0,0.12,0),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ScaleType = Enum.ScaleType.Fit,
+		},
+	},
+	{
+		path = "HUD/Coin/Ratio",
+		class = "UIAspectRatio",
+		name = "Ratio",
+		props = {
+			AspectRatio = 1,
+			DominantAxis = Enum.DominantAxis.Height,
+		},
+	},
+	{
+		path = "HUD/MoneyLabel",
+		class = "TextLabel",
+		name = "MoneyLabel",
+		props = {
+			Position = UDim2.new(0.124,0,0.89,0),
+			Size = UDim2.new(0.2,0,0.075,0),
+			BackgroundTransparency = 1,
+			Text = "$34",
+			TextScaled = true,
+			TextColor3 = Color3.fromRGB(255,208,52),
+			TextStrokeColor3 = Color3.fromRGB(92,52,0),
+			TextStrokeTransparency = 0,
+			TextXAlignment = Enum.TextXAlignment.Left,
+		},
+	},
+	{
+		path = "HUD/Slot1",
+		class = "ImageButton",
+		name = "Slot1",
+		props = {
+			AnchorPoint = Vector2.new(0.5,1),
+			Position = UDim2.new(0.5,0,0.976,0),
+			Size = UDim2.new(0,0,0.146,0),
+			BackgroundColor3 = Color3.fromRGB(255,255,255),
+			BorderSizePixel = 0,
+			AutoButtonColor = false,
+		},
+	},
+	{
+		path = "HUD/Slot1/Stroke",
+		class = "UIStroke",
+		name = "Stroke",
+		props = {
+			Color = Color3.fromRGB(86,140,235),
+			Thickness = 4,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		},
+	},
+	{
+		path = "HUD/Slot1/Ratio",
+		class = "UIAspectRatio",
+		name = "Ratio",
+		props = {
+			AspectRatio = 1,
+			DominantAxis = Enum.DominantAxis.Height,
+		},
+	},
+	{
+		path = "HUD/Slot1/Icon",
+		class = "ImageLabel",
+		name = "Icon",
+		props = {
+			AnchorPoint = Vector2.new(0.5,0.5),
+			Position = UDim2.new(0.5,0,0.5,0),
+			Size = UDim2.new(0.86,0,0.86,0),
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ScaleType = Enum.ScaleType.Fit,
+		},
+	},
+}
+
+-- O HUD vem pronto no arquivo (StarterGui.HUD), editável no Studio.
+-- Se o importador descartar, ele é recriado aqui com os mesmos nomes.
+playerGui:WaitForChild("HUD", 4)
+
+local function findPath(path)
+	local cur = playerGui
+	for part in string.gmatch(path, "[^/]+") do
+		cur = cur and cur:FindFirstChild(part)
+	end
+	return cur
+end
+
+for _, e in ipairs(SPEC) do
+	if not findPath(e.path) then
+		local parentPath = e.path:match("^(.*)/[^/]+$")
+		local parent = parentPath and findPath(parentPath) or playerGui
+		if parent then
+			local o = Instance.new(e.class)
+			o.Name = e.name
+			for k, v in pairs(e.props) do
+				o[k] = v
+			end
+			o.Parent = parent
+		end
+	end
+end
+
+local gui = playerGui:WaitForChild("HUD")
+
+local remotes = RS:WaitForChild("Remotes", 15)
+local buyAxe = remotes and remotes:WaitForChild("BuyAxe", 5)
+local claimQuest = remotes and remotes:WaitForChild("ClaimQuest", 5)
+
+-- esconde a mochila padrão (usamos a hotbar própria)
+task.spawn(function()
+	for _ = 1, 20 do
+		local ok = pcall(function()
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+		end)
+		if ok then
+			break
+		end
+		task.wait(0.5)
+	end
+end)
+
+local AXES = {
+	{ Name = "Machado de Madeira", Damage = 1, Price = 0,   Head = Color3.fromRGB(130, 90, 45) },
+	{ Name = "Machado de Pedra",   Damage = 2, Price = 60,  Head = Color3.fromRGB(125, 125, 132) },
+	{ Name = "Machado de Ferro",   Damage = 3, Price = 200, Head = Color3.fromRGB(195, 200, 210) },
+}
+local QUEST_GOAL = 10
+
+local function A(name, default)
+	local v = player:GetAttribute(name)
+	if v == nil then
+		return default
+	end
+	return v
+end
+
+local function fmt(n)
+	local s = tostring(math.floor(n))
+	local r = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+	r = r:gsub("^,", "")
+	return r
+end
+
+local function new(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in pairs(props) do
+		o[k] = v
+	end
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+
+local WHITE = Color3.new(1, 1, 1)
+local BLACK = Color3.new(0, 0, 0)
+
+----------------------------------------------------------------------
+-- LIGAÇÃO DO HUD (ícones: coloque as imagens nos objetos "Icon" / "Coin" no Studio)
+----------------------------------------------------------------------
+local btnSettings = gui:WaitForChild("SettingsButton")
+local btnBag = gui:WaitForChild("BagButton")
+local btnQuests = gui:WaitForChild("QuestsButton")
+local btnShop = gui:WaitForChild("ShopButton")
+
+local levelLabel = gui:WaitForChild("LevelLabel")
+levelLabel.Font = Enum.Font.GothamBold
+levelLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local moneyLabel = gui:WaitForChild("MoneyLabel")
+moneyLabel.Font = Enum.Font.FredokaOne
+moneyLabel.TextXAlignment = Enum.TextXAlignment.Left
+local moneyScale = new("UIScale", { Scale = 1 }, moneyLabel)
+
+local slot = gui:WaitForChild("Slot1")
+local slotStroke = slot:WaitForChild("Stroke")
+
+local function toggleEquip()
+	local char = player.Character
+	if not char then
+		return
+	end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return
+	end
+	if char:FindFirstChildOfClass("Tool") then
+		hum:UnequipTools()
+	else
+		local bp = player:FindFirstChildOfClass("Backpack")
+		local t = bp and bp:FindFirstChildOfClass("Tool")
+		if t then
+			hum:EquipTool(t)
+		end
+	end
+end
+
+slot.Activated:Connect(toggleEquip)
+UIS.InputBegan:Connect(function(input, processed)
+	if processed then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.One then
+		toggleEquip()
+	end
+end)
+
+task.spawn(function()
+	while true do
+		local char = player.Character
+		local equipped = char and char:FindFirstChildOfClass("Tool") ~= nil
+		slotStroke.Color = equipped and Color3.fromRGB(86, 140, 235) or Color3.fromRGB(70, 70, 82)
+		slot.BackgroundColor3 = equipped and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(205, 205, 212)
+		task.wait(0.1)
+	end
+end)
+
+----------------------------------------------------------------------
+-- PAINEL (Configurações / Mochila / Missões / Loja)
+----------------------------------------------------------------------
+local panel = new("Frame", {
+	Name = "Panel",
+	Visible = false,
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.new(0.5, 0, 0.5, 0),
+	Size = UDim2.new(0, 340, 0, 250),
+	BackgroundColor3 = Color3.fromRGB(24, 24, 30),
+	BorderSizePixel = 0,
+	ZIndex = 10,
+}, gui)
+new("UICorner", { CornerRadius = UDim.new(0, 12) }, panel)
+new("UIStroke", { Color = Color3.fromRGB(70, 70, 88), Thickness = 2 }, panel)
+
+local titleLabel = new("TextLabel", {
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0, 16, 0, 10),
+	Size = UDim2.new(0, 260, 0, 28),
+	Font = Enum.Font.FredokaOne,
+	Text = "",
+	TextSize = 22,
+	TextColor3 = WHITE,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	ZIndex = 11,
+}, panel)
+
+local closeBtn = new("TextButton", {
+	Position = UDim2.new(1, -40, 0, 8),
+	Size = UDim2.new(0, 30, 0, 30),
+	BackgroundColor3 = Color3.fromRGB(200, 56, 70),
+	Text = "X",
+	Font = Enum.Font.GothamBold,
+	TextSize = 16,
+	TextColor3 = WHITE,
+	BorderSizePixel = 0,
+	ZIndex = 11,
+}, panel)
+new("UICorner", { CornerRadius = UDim.new(0, 8) }, closeBtn)
+
+local body = new("Frame", {
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0, 16, 0, 48),
+	Size = UDim2.new(1, -32, 1, -60),
+	ZIndex = 11,
+}, panel)
+
+local current = nil
+local message = ""
+local showNames = true
+local shadows = true
+local renderers = {}
+
+local function clearBody()
+	for _, c in ipairs(body:GetChildren()) do
+		c:Destroy()
+	end
+end
+
+local function text(str, y, size, color, align)
+	return new("TextLabel", {
+		BackgroundTransparency = 1,
+		Position = UDim2.new(0, 0, 0, y),
+		Size = UDim2.new(1, 0, 0, size + 6),
+		Font = Enum.Font.GothamBold,
+		Text = str,
+		TextSize = size,
+		TextColor3 = color or WHITE,
+		TextXAlignment = align or Enum.TextXAlignment.Left,
+		ZIndex = 12,
+	}, body)
+end
+
+local function button(str, x, y, w, h, color, callback)
+	local b = new("TextButton", {
+		Position = UDim2.new(0, x, 0, y),
+		Size = UDim2.new(0, w, 0, h),
+		BackgroundColor3 = color,
+		Text = str,
+		Font = Enum.Font.GothamBold,
+		TextSize = 13,
+		TextColor3 = WHITE,
+		BorderSizePixel = 0,
+		AutoButtonColor = callback ~= nil,
+		ZIndex = 12,
+	}, body)
+	new("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+	if callback then
+		b.Activated:Connect(callback)
+	end
+	return b
+end
+
+local GREEN = Color3.fromRGB(52, 160, 84)
+local GRAY = Color3.fromRGB(70, 70, 82)
+local RED = Color3.fromRGB(190, 60, 70)
+
+local function renderPanel()
+	clearBody()
+	if current and renderers[current] then
+		renderers[current]()
+	end
+end
+
+local function openPanel(name)
+	if current == name then
+		current = nil
+		panel.Visible = false
+		return
+	end
+	current = name
+	message = ""
+	panel.Visible = true
+	renderPanel()
+end
+
+closeBtn.Activated:Connect(function()
+	current = nil
+	panel.Visible = false
+end)
+
+renderers.settings = function()
+	titleLabel.Text = "Configurações"
+	text("Nomes dos jogadores", 6, 14)
+	button(showNames and "LIGADO" or "DESLIGADO", 210, 2, 98, 28, showNames and GREEN or RED, function()
+		showNames = not showNames
+		renderPanel()
+	end)
+	text("Sombras", 50, 14)
+	button(shadows and "LIGADO" or "DESLIGADO", 210, 46, 98, 28, shadows and GREEN or RED, function()
+		shadows = not shadows
+		Lighting.GlobalShadows = shadows
+		renderPanel()
+	end)
+	text("Harvest Legends X", 120, 12, Color3.fromRGB(150, 150, 165))
+end
+
+renderers.bag = function()
+	titleLabel.Text = "Mochila"
+	local axe = AXES[A("Axe", 1)]
+	text("Madeira: " .. fmt(A("Wood", 0)), 6, 16)
+	text("Árvores cortadas: " .. fmt(A("TreesCut", 0)), 38, 16)
+	text("Machado: " .. axe.Name, 70, 16)
+	text("Dano por golpe: " .. axe.Damage, 102, 16)
+end
+
+renderers.quests = function()
+	titleLabel.Text = "Missões"
+	local prog = A("QuestProgress", 0)
+	text("Lenhador Iniciante", 4, 16)
+	text("Corte " .. QUEST_GOAL .. " árvores  (" .. prog .. "/" .. QUEST_GOAL .. ")", 32, 13, Color3.fromRGB(190, 190, 205))
+	local barBg = new("Frame", {
+		Position = UDim2.new(0, 0, 0, 66),
+		Size = UDim2.new(1, 0, 0, 16),
+		BackgroundColor3 = Color3.fromRGB(46, 46, 58),
+		BorderSizePixel = 0,
+		ZIndex = 12,
+	}, body)
+	new("UICorner", { CornerRadius = UDim.new(0, 8) }, barBg)
+	local fill = new("Frame", {
+		Size = UDim2.new(math.clamp(prog / QUEST_GOAL, 0, 1), 0, 1, 0),
+		BackgroundColor3 = Color3.fromRGB(255, 190, 40),
+		BorderSizePixel = 0,
+		ZIndex = 13,
+	}, barBg)
+	new("UICorner", { CornerRadius = UDim.new(0, 8) }, fill)
+	text("Recompensa: $50 + 10 XP", 92, 13, Color3.fromRGB(255, 214, 64))
+	local done = prog >= QUEST_GOAL
+	button(done and "RESGATAR" or "EM ANDAMENTO", 0, 124, 140, 32, done and GREEN or GRAY, done and function()
+		local ok, msg = false, "Servidor indisponível"
+		if claimQuest then
+			ok, msg = claimQuest:InvokeServer()
+		end
+		message = msg or ""
+		renderPanel()
+	end or nil)
+	text(message, 160, 13, Color3.fromRGB(150, 220, 160))
+end
+
+renderers.shop = function()
+	titleLabel.Text = "Loja"
+	local cur = A("Axe", 1)
+	for i, def in ipairs(AXES) do
+		local y = (i - 1) * 46
+		text(def.Name, y, 14)
+		text("Dano " .. def.Damage .. " por golpe", y + 20, 11, Color3.fromRGB(170, 170, 185))
+		if i <= cur then
+			button(i == cur and "EQUIPADO" or "COMPRADO", 196, y + 2, 112, 30, GRAY, nil)
+		elseif i == cur + 1 then
+			button("COMPRAR $" .. def.Price, 196, y + 2, 112, 30, GREEN, function()
+				local ok, msg = false, "Servidor indisponível"
+				if buyAxe then
+					ok, msg = buyAxe:InvokeServer(i)
+				end
+				message = msg or ""
+				renderPanel()
+			end)
+		else
+			button("BLOQUEADO", 196, y + 2, 112, 30, RED, nil)
+		end
+	end
+	text(message, 142, 13, Color3.fromRGB(150, 220, 160))
+end
+
+btnSettings.Activated:Connect(function() openPanel("settings") end)
+btnBag.Activated:Connect(function() openPanel("bag") end)
+btnQuests.Activated:Connect(function() openPanel("quests") end)
+btnShop.Activated:Connect(function() openPanel("shop") end)
+
+----------------------------------------------------------------------
+-- ATUALIZAÇÃO DO HUD
+----------------------------------------------------------------------
+local lastMoney
+
+local function refresh()
+	local money = A("Money", 0)
+	moneyLabel.Text = "$" .. fmt(money)
+	if lastMoney and money > lastMoney then
+		moneyScale.Scale = 1.2
+		TS:Create(moneyScale, TweenInfo.new(0.18), { Scale = 1 }):Play()
+	end
+	lastMoney = money
+
+	levelLabel.Text = "Lv " .. A("Level", 1) .. " " .. A("XP", 0) .. "/" .. A("XPNeeded", 30)
+
+	if panel.Visible then
+		renderPanel()
+	end
+end
+
+for _, name in ipairs({ "Money", "Level", "XP", "XPNeeded", "Wood", "TreesCut", "Axe", "QuestProgress" }) do
+	player:GetAttributeChangedSignal(name):Connect(refresh)
+end
+refresh()
+
+-- ligar/desligar nametags
+task.spawn(function()
+	while true do
+		for _, p in ipairs(Players:GetPlayers()) do
+			local c = p.Character
+			local head = c and c:FindFirstChild("Head")
+			local tag = head and head:FindFirstChild("NameTag")
+			if tag then
+				tag.Enabled = showNames
+			end
+		end
+		task.wait(0.5)
+	end
+end)
+
+player.CameraMaxZoomDistance = 40
+]]></ProtectedString></Properties></Item></Item>
+<Item class="StarterCharacterScripts" referent="RBX00000090"><Properties><string name="Name">StarterCharacterScripts</string></Properties></Item>
+</Item>
+</roblox>
