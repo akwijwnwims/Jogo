@@ -1,0 +1,1233 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<Meta name="ExplicitAutoJoints">true</Meta>
+<Item class="Workspace" referent="RBX00000002"><Properties><string name="Name">Workspace</string></Properties>
+<Item class="Part" referent="RBX00000000"><Properties>
+<string name="Name">Baseplate</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>-10</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2048</X><Y>20</Y><Z>2048</Z></Vector3>
+<Color3uint8 name="Color3uint8">4284704371</Color3uint8>
+<token name="Material">256</token>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+</Properties>
+<Item class="Texture" referent="RBX00000001"><Properties>
+<string name="Name">Texture</string>
+<token name="Face">1</token>
+<Content name="Texture"><url>rbxassetid://6372755229</url></Content>
+<float name="StudsPerTileU">8</float>
+<float name="StudsPerTileV">8</float>
+<float name="Transparency">0.8</float>
+<Color3 name="Color3"><R>0</R><G>0</G><B>0</B></Color3>
+</Properties></Item>
+</Item>
+</Item>
+<Item class="Lighting" referent="RBX00000003"><Properties><string name="Name">Lighting</string>
+<float name="Brightness">3</float>
+<string name="TimeOfDay">15:18:00</string>
+</Properties></Item>
+<Item class="ReplicatedStorage" referent="RBX00000004"><Properties><string name="Name">ReplicatedStorage</string></Properties></Item>
+<Item class="ServerScriptService" referent="RBX00000005"><Properties><string name="Name">ServerScriptService</string></Properties>
+<Item class="Script" referent="RBX00000006"><Properties>
+<string name="Name">GameServer</string>
+<bool name="Disabled">false</bool>
+<ProtectedString name="Source"><![CDATA[-- HARVEST LEGENDS X  |  Script de SERVIDOR
+-- Tudo (árvores, spawn, dados, machado, nametag) é criado por aqui.
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local TS = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+local DSS = game:GetService("DataStoreService")
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+
+----------------------------------------------------------------------
+-- CONFIGURAÇÃO (igual ao vídeo: Lv 67 0/30 e $34 no começo)
+----------------------------------------------------------------------
+local CONFIG = {
+	StartMoney = 34,
+	StartLevel = 67,
+	XPNeeded = 30,
+	TreeCount = 30,
+	TreeHP = 5,
+	TreeRespawn = 8,
+	TrunkWidth = 2.6,
+	SwingCooldown = 0.6,
+	HitRange = 11,
+	QuestGoal = 10,
+	QuestMoney = 50,
+	QuestXP = 10,
+}
+
+local AXES = {
+	{ Name = "Machado de Madeira", Damage = 1, Price = 0,   Handle = Color3.fromRGB(150, 105, 55), Head = Color3.fromRGB(130, 90, 45) },
+	{ Name = "Machado de Pedra",   Damage = 2, Price = 60,  Handle = Color3.fromRGB(150, 105, 55), Head = Color3.fromRGB(125, 125, 132) },
+	{ Name = "Machado de Ferro",   Damage = 3, Price = 200, Handle = Color3.fromRGB(110, 75, 40),  Head = Color3.fromRGB(195, 200, 210) },
+}
+
+local RANKS = {
+	{ Min = 0,   Name = "Novato" },
+	{ Min = 50,  Name = "Lenhador" },
+	{ Min = 200, Name = "Mestre Lenhador" },
+	{ Min = 500, Name = "Lenda" },
+}
+
+local STUDS_TEXTURE = "rbxassetid://6372755229" -- textura padrão do Baseplate
+
+----------------------------------------------------------------------
+-- ILUMINAÇÃO (céu claro, sombras longas azuladas)
+----------------------------------------------------------------------
+Lighting.ClockTime = 15.3
+Lighting.Brightness = 3
+Lighting.GeographicLatitude = 30
+Lighting.Ambient = Color3.fromRGB(70, 76, 98)
+Lighting.OutdoorAmbient = Color3.fromRGB(112, 122, 150)
+Lighting.GlobalShadows = true
+if not Lighting:FindFirstChildOfClass("Sky") then
+	Instance.new("Sky").Parent = Lighting
+end
+local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+atmosphere.Density = 0.3
+atmosphere.Offset = 0.25
+atmosphere.Color = Color3.fromRGB(199, 215, 235)
+atmosphere.Decay = Color3.fromRGB(106, 112, 125)
+atmosphere.Glare = 0
+atmosphere.Haze = 1
+atmosphere.Parent = Lighting
+
+----------------------------------------------------------------------
+-- REMOTES
+----------------------------------------------------------------------
+local remotes = Instance.new("Folder")
+remotes.Name = "Remotes"
+remotes.Parent = RS
+
+local buyAxe = Instance.new("RemoteFunction")
+buyAxe.Name = "BuyAxe"
+buyAxe.Parent = remotes
+
+local claimQuest = Instance.new("RemoteFunction")
+claimQuest.Name = "ClaimQuest"
+claimQuest.Parent = remotes
+
+----------------------------------------------------------------------
+-- DADOS DO JOGADOR (atributos + DataStore protegido por pcall)
+----------------------------------------------------------------------
+local store
+pcall(function()
+	store = DSS:GetDataStore("HarvestLegendsX_v1")
+end)
+
+local SAVED = { "Money", "Level", "XP", "Wood", "TreesCut", "Axe", "QuestProgress" }
+
+local function loadData(plr)
+	local data
+	if store then
+		local ok, res = pcall(function()
+			return store:GetAsync("u_" .. plr.UserId)
+		end)
+		if ok then
+			data = res
+		end
+	end
+	data = data or {}
+	plr:SetAttribute("Money", data.Money or CONFIG.StartMoney)
+	plr:SetAttribute("Level", data.Level or CONFIG.StartLevel)
+	plr:SetAttribute("XP", data.XP or 0)
+	plr:SetAttribute("XPNeeded", CONFIG.XPNeeded)
+	plr:SetAttribute("Wood", data.Wood or 0)
+	plr:SetAttribute("TreesCut", data.TreesCut or 0)
+	plr:SetAttribute("Axe", data.Axe or 1)
+	plr:SetAttribute("QuestProgress", data.QuestProgress or 0)
+end
+
+local function saveData(plr)
+	if not store then
+		return
+	end
+	local data = {}
+	for _, key in ipairs(SAVED) do
+		data[key] = plr:GetAttribute(key)
+	end
+	pcall(function()
+		store:SetAsync("u_" .. plr.UserId, data)
+	end)
+end
+
+local function addXP(plr, amount)
+	local xp = (plr:GetAttribute("XP") or 0) + amount
+	local lvl = plr:GetAttribute("Level") or 1
+	while xp >= CONFIG.XPNeeded do
+		xp -= CONFIG.XPNeeded
+		lvl += 1
+	end
+	plr:SetAttribute("XP", xp)
+	plr:SetAttribute("Level", lvl)
+end
+
+local function rankFor(cut)
+	local name = RANKS[1].Name
+	for _, r in ipairs(RANKS) do
+		if cut >= r.Min then
+			name = r.Name
+		end
+	end
+	return name
+end
+
+----------------------------------------------------------------------
+-- MAPA: spawn com estrela preta + árvores
+----------------------------------------------------------------------
+local pad = Instance.new("SpawnLocation")
+pad.Name = "SpawnLocation"
+pad.Size = Vector3.new(16, 1, 16)
+pad.Position = Vector3.new(0, 0.5, 0)
+pad.Anchored = true
+pad.Neutral = true
+pad.Duration = 0
+pad.Color = Color3.fromRGB(232, 234, 240)
+pad.Material = Enum.Material.SmoothPlastic
+pad.TopSurface = Enum.SurfaceType.Smooth
+pad.Parent = Workspace
+
+local sg = Instance.new("SurfaceGui")
+sg.Face = Enum.NormalId.Top
+sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+sg.CanvasSize = Vector2.new(400, 400)
+sg.Parent = pad
+for i = 0, 7 do
+	local f = Instance.new("Frame")
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Position = UDim2.new(0.5, 0, 0.5, 0)
+	f.Size = UDim2.new(0, 22, 0, 360)
+	f.Rotation = i * 22.5
+	f.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+	f.BorderSizePixel = 0
+	f.Parent = sg
+end
+local core = Instance.new("Frame")
+core.AnchorPoint = Vector2.new(0.5, 0.5)
+core.Position = UDim2.new(0.5, 0, 0.5, 0)
+core.Size = UDim2.new(0, 90, 0, 90)
+core.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+core.BorderSizePixel = 0
+core.Parent = sg
+Instance.new("UICorner", core).CornerRadius = UDim.new(1, 0)
+
+local treesFolder = Instance.new("Folder")
+treesFolder.Name = "Trees"
+treesFolder.Parent = Workspace
+
+local function texturize(part, tile, transparency, color)
+	for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+		local t = Instance.new("Texture")
+		t.Texture = STUDS_TEXTURE
+		t.Face = face
+		t.StudsPerTileU = tile
+		t.StudsPerTileV = tile
+		t.Transparency = transparency
+		t.Color3 = color
+		t.Parent = part
+	end
+end
+
+local TRUNK_COLOR = Color3.fromRGB(150, 104, 52)
+local LEAF_COLOR = Color3.fromRGB(86, 158, 62)
+
+local function spawnTree(base, yaw)
+	local model = Instance.new("Model")
+	model.Name = "Tree"
+
+	local rot = CFrame.Angles(0, yaw, 0)
+
+	local trunk = Instance.new("Part")
+	trunk.Name = "Trunk"
+	trunk.Size = Vector3.new(CONFIG.TrunkWidth, 12, CONFIG.TrunkWidth)
+	trunk.CFrame = CFrame.new(base + Vector3.new(0, 6, 0)) * rot
+	trunk.Anchored = true
+	trunk.Material = Enum.Material.SmoothPlastic
+	trunk.Color = TRUNK_COLOR
+	trunk.Parent = model
+	texturize(trunk, 1.3, 0.55, Color3.fromRGB(70, 40, 10))
+
+	local leaves = Instance.new("Part")
+	leaves.Name = "Leaves"
+	leaves.Size = Vector3.new(9, 8, 9)
+	leaves.CFrame = CFrame.new(base + Vector3.new(0, 15.5, 0)) * rot
+	leaves.Anchored = true
+	leaves.Material = Enum.Material.SmoothPlastic
+	leaves.Color = LEAF_COLOR
+	leaves.Parent = model
+	texturize(leaves, 1.5, 0.45, Color3.fromRGB(30, 80, 30))
+
+	trunk:SetAttribute("OrigColor", TRUNK_COLOR)
+	leaves:SetAttribute("OrigColor", LEAF_COLOR)
+
+	model.PrimaryPart = trunk
+	model:SetAttribute("HP", CONFIG.TreeHP)
+	model:SetAttribute("Base", base)
+	model:SetAttribute("Yaw", yaw)
+	model:SetAttribute("Fallen", false)
+	model.Parent = treesFolder
+	return model
+end
+
+do
+	local rng = Random.new(1337)
+	local placed = {}
+	local tries = 0
+	while #placed < CONFIG.TreeCount and tries < 2000 do
+		tries += 1
+		local ang = rng:NextNumber(0, math.pi * 2)
+		local radius = rng:NextNumber(24, 120)
+		local pos = Vector3.new(math.cos(ang) * radius, 0, math.sin(ang) * radius)
+		local ok = true
+		for _, other in ipairs(placed) do
+			if (other - pos).Magnitude < 16 then
+				ok = false
+				break
+			end
+		end
+		if ok then
+			table.insert(placed, pos)
+			spawnTree(pos, rng:NextNumber(0, math.pi * 2))
+		end
+	end
+end
+
+----------------------------------------------------------------------
+-- EFEITOS
+----------------------------------------------------------------------
+local function pixels(pos)
+	for _ = 1, 8 do
+		local p = Instance.new("Part")
+		p.Size = Vector3.new(0.35, 0.35, 0.35)
+		p.Color = Color3.new(1, 1, 1)
+		p.Material = Enum.Material.SmoothPlastic
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = false
+		p.CFrame = CFrame.new(pos)
+		p.Parent = Workspace
+		p.AssemblyLinearVelocity = Vector3.new(math.random(-12, 12), math.random(8, 18), math.random(-12, 12))
+		Debris:AddItem(p, 0.6)
+	end
+end
+
+local RED = Color3.fromRGB(226, 90, 50)
+
+local function flash(tree)
+	for _, name in ipairs({ "Trunk", "Leaves" }) do
+		local p = tree:FindFirstChild(name)
+		if p then
+			p.Color = RED
+		end
+	end
+	task.delay(0.15, function()
+		if not tree.Parent then
+			return
+		end
+		for _, name in ipairs({ "Trunk", "Leaves" }) do
+			local p = tree:FindFirstChild(name)
+			if p then
+				p.Color = p:GetAttribute("OrigColor")
+			end
+		end
+	end)
+end
+
+----------------------------------------------------------------------
+-- CORTAR / DERRUBAR ÁRVORE
+----------------------------------------------------------------------
+local function fellTree(plr, tree)
+	if tree:GetAttribute("Fallen") then
+		return
+	end
+	tree:SetAttribute("Fallen", true)
+
+	local base = tree:GetAttribute("Base")
+	local yaw = tree:GetAttribute("Yaw")
+
+	plr:SetAttribute("Wood", (plr:GetAttribute("Wood") or 0) + 3)
+	plr:SetAttribute("TreesCut", (plr:GetAttribute("TreesCut") or 0) + 1)
+	plr:SetAttribute("QuestProgress", math.min(CONFIG.QuestGoal, (plr:GetAttribute("QuestProgress") or 0) + 1))
+
+	local dir = Vector3.new(1, 0, 0)
+	local root = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+	if root then
+		local d = Vector3.new(base.X - root.Position.X, 0, base.Z - root.Position.Z)
+		if d.Magnitude > 0.1 then
+			dir = d.Unit
+		end
+	end
+
+	local origin = base + dir * (CONFIG.TrunkWidth / 2)
+	local baseCF = CFrame.lookAt(origin, origin + dir)
+	local parts = { tree.Trunk, tree.Leaves }
+	local rel = {}
+	for i, p in ipairs(parts) do
+		rel[i] = baseCF:ToObjectSpace(p.CFrame)
+	end
+
+	local nv = Instance.new("NumberValue")
+	nv.Parent = tree
+	nv.Changed:Connect(function(v)
+		for i, p in ipairs(parts) do
+			p.CFrame = baseCF * CFrame.Angles(math.rad(-v), 0, 0) * rel[i]
+		end
+	end)
+	local tw = TS:Create(nv, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Value = 90 })
+	tw:Play()
+	tw.Completed:Wait()
+	nv:Destroy()
+
+	task.wait(2.5)
+
+	local fade = TweenInfo.new(0.5)
+	for _, d in ipairs(tree:GetDescendants()) do
+		if d:IsA("BasePart") or d:IsA("Texture") then
+			TS:Create(d, fade, { Transparency = 1 }):Play()
+		end
+	end
+	task.wait(0.55)
+	tree:Destroy()
+
+	task.wait(CONFIG.TreeRespawn)
+	spawnTree(base, yaw)
+end
+
+local function hitTree(plr, tree, dmg)
+	if tree:GetAttribute("Fallen") then
+		return
+	end
+	local hp = tree:GetAttribute("HP") - dmg
+	tree:SetAttribute("HP", hp)
+	plr:SetAttribute("Money", (plr:GetAttribute("Money") or 0) + dmg)
+
+	flash(tree)
+	local base = tree:GetAttribute("Base")
+	local root = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+	local toward = Vector3.new(0, 0, 0)
+	if root then
+		local d = Vector3.new(root.Position.X - base.X, 0, root.Position.Z - base.Z)
+		if d.Magnitude > 0.1 then
+			toward = d.Unit * 1.8
+		end
+	end
+	pixels(base + Vector3.new(0, 5, 0) + toward)
+
+	if hp <= 0 then
+		task.spawn(fellTree, plr, tree)
+	end
+end
+
+local function findTree(char)
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return nil
+	end
+	local best, bestDist
+	local look = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
+	for _, tree in ipairs(treesFolder:GetChildren()) do
+		if not tree:GetAttribute("Fallen") then
+			local base = tree:GetAttribute("Base")
+			local delta = Vector3.new(base.X - root.Position.X, 0, base.Z - root.Position.Z)
+			local d = delta.Magnitude
+			if d <= CONFIG.HitRange then
+				if d < 3 or look.Magnitude == 0 or delta.Unit:Dot(look.Unit) > 0.2 then
+					if not bestDist or d < bestDist then
+						best, bestDist = tree, d
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
+----------------------------------------------------------------------
+-- MACHADO
+----------------------------------------------------------------------
+local lastSwing = {}
+
+local function makeAxe(plr)
+	local tier = plr:GetAttribute("Axe") or 1
+	local def = AXES[tier] or AXES[1]
+
+	local tool = Instance.new("Tool")
+	tool.Name = def.Name
+	tool.CanBeDropped = false
+	tool.RequiresHandle = true
+	tool.GripPos = Vector3.new(0, -1, 0)
+	tool:SetAttribute("IsAxe", true)
+
+	local handle = Instance.new("Part")
+	handle.Name = "Handle"
+	handle.Size = Vector3.new(0.45, 3, 0.45)
+	handle.Color = def.Handle
+	handle.Material = Enum.Material.Wood
+	handle.CanCollide = false
+	handle.Parent = tool
+
+	local head = Instance.new("Part")
+	head.Name = "Head"
+	head.Size = Vector3.new(0.35, 1.2, 1.6)
+	head.Color = def.Head
+	head.Material = Enum.Material.Slate
+	head.CanCollide = false
+	head.Massless = true
+	head.CFrame = handle.CFrame * CFrame.new(0, 1.1, 0.6)
+	head.Parent = tool
+
+	local weld = Instance.new("Weld")
+	weld.Part0 = handle
+	weld.Part1 = head
+	weld.C0 = CFrame.new(0, 1.1, 0.6)
+	weld.Parent = handle
+
+	tool.Activated:Connect(function()
+		local char = tool.Parent
+		if not char or not char:IsA("Model") then
+			return
+		end
+		local now = os.clock()
+		if lastSwing[plr] and now - lastSwing[plr] < CONFIG.SwingCooldown then
+			return
+		end
+		lastSwing[plr] = now
+
+		local anim = Instance.new("StringValue")
+		anim.Name = "toolanim"
+		anim.Value = "Slash"
+		anim.Parent = tool
+
+		task.delay(0.25, function()
+			if not char.Parent then
+				return
+			end
+			local tree = findTree(char)
+			if tree then
+				hitTree(plr, tree, def.Damage)
+			end
+		end)
+	end)
+
+	return tool
+end
+
+local function giveAxe(plr, equip)
+	local containers = { plr:FindFirstChildOfClass("Backpack"), plr.Character }
+	for _, c in ipairs(containers) do
+		if c then
+			for _, t in ipairs(c:GetChildren()) do
+				if t:IsA("Tool") and t:GetAttribute("IsAxe") then
+					t:Destroy()
+				end
+			end
+		end
+	end
+	local backpack = plr:FindFirstChildOfClass("Backpack")
+	if not backpack then
+		return
+	end
+	local tool = makeAxe(plr)
+	tool.Parent = backpack
+	if equip and plr.Character then
+		local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum:EquipTool(tool)
+		end
+	end
+end
+
+buyAxe.OnServerInvoke = function(plr, tier)
+	if typeof(tier) ~= "number" then
+		return false, "Pedido inválido"
+	end
+	tier = math.floor(tier)
+	local def = AXES[tier]
+	if not def then
+		return false, "Machado inválido"
+	end
+	local cur = plr:GetAttribute("Axe") or 1
+	if tier <= cur then
+		return false, "Você já tem esse machado"
+	end
+	if tier ~= cur + 1 then
+		return false, "Compre o machado anterior primeiro"
+	end
+	local money = plr:GetAttribute("Money") or 0
+	if money < def.Price then
+		return false, "Dinheiro insuficiente"
+	end
+	plr:SetAttribute("Money", money - def.Price)
+	plr:SetAttribute("Axe", tier)
+	giveAxe(plr, true)
+	return true, "Você comprou o " .. def.Name .. "!"
+end
+
+claimQuest.OnServerInvoke = function(plr)
+	local prog = plr:GetAttribute("QuestProgress") or 0
+	if prog < CONFIG.QuestGoal then
+		return false, "Missão ainda não concluída"
+	end
+	plr:SetAttribute("QuestProgress", 0)
+	plr:SetAttribute("Money", (plr:GetAttribute("Money") or 0) + CONFIG.QuestMoney)
+	addXP(plr, CONFIG.QuestXP)
+	return true, "Recompensa: $" .. CONFIG.QuestMoney .. " e " .. CONFIG.QuestXP .. " XP!"
+end
+
+----------------------------------------------------------------------
+-- PERSONAGEM: visual noob + nametag "Level / Nome / Rank"
+----------------------------------------------------------------------
+local function applyNoob(char)
+	local bc = char:FindFirstChildOfClass("BodyColors")
+	if not bc then
+		bc = Instance.new("BodyColors")
+		bc.Parent = char
+	end
+	local yellow = Color3.fromRGB(245, 205, 48)
+	local blue = Color3.fromRGB(13, 105, 172)
+	local green = Color3.fromRGB(40, 127, 71)
+	bc.HeadColor3 = yellow
+	bc.LeftArmColor3 = yellow
+	bc.RightArmColor3 = yellow
+	bc.TorsoColor3 = blue
+	bc.LeftLegColor3 = green
+	bc.RightLegColor3 = green
+	for _, d in ipairs(char:GetChildren()) do
+		if d:IsA("Shirt") or d:IsA("Pants") or d:IsA("ShirtGraphic") or d:IsA("Accessory") then
+			d:Destroy()
+		end
+	end
+end
+
+local function makeNameTag(plr, char)
+	local head = char:WaitForChild("Head", 5)
+	if not head then
+		return
+	end
+	local old = head:FindFirstChild("NameTag")
+	if old then
+		old:Destroy()
+	end
+
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "NameTag"
+	bb.Adornee = head
+	bb.Size = UDim2.new(0, 140, 0, 54)
+	bb.StudsOffset = Vector3.new(0, 2.3, 0)
+	bb.MaxDistance = 120
+	bb.AlwaysOnTop = false
+	bb.Parent = head
+
+	local function line(order, font, size)
+		local l = Instance.new("TextLabel")
+		l.BackgroundTransparency = 1
+		l.Size = UDim2.new(1, 0, 0, 18)
+		l.Position = UDim2.new(0, 0, 0, (order - 1) * 17)
+		l.Font = font
+		l.TextSize = size
+		l.TextColor3 = Color3.new(1, 1, 1)
+		l.TextStrokeColor3 = Color3.new(0, 0, 0)
+		l.TextStrokeTransparency = 0.3
+		l.Parent = bb
+		return l
+	end
+
+	local lvl = line(1, Enum.Font.GothamBold, 12)
+	local nm = line(2, Enum.Font.GothamBold, 13)
+	local rk = line(3, Enum.Font.GothamBold, 12)
+	nm.Text = plr.Name
+
+	local function refresh()
+		lvl.Text = "Level " .. tostring(plr:GetAttribute("Level") or 1)
+		rk.Text = rankFor(plr:GetAttribute("TreesCut") or 0)
+	end
+	refresh()
+	plr:GetAttributeChangedSignal("Level"):Connect(refresh)
+	plr:GetAttributeChangedSignal("TreesCut"):Connect(refresh)
+end
+
+local function onCharacter(plr, char)
+	local hum = char:WaitForChild("Humanoid")
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	applyNoob(char)
+	task.spawn(makeNameTag, plr, char)
+	plr.CharacterAppearanceLoaded:Connect(function(c)
+		if c == char then
+			applyNoob(char)
+		end
+	end)
+	task.wait()
+	giveAxe(plr, true)
+end
+
+local function onPlayer(plr)
+	loadData(plr)
+	plr.CharacterAdded:Connect(function(char)
+		onCharacter(plr, char)
+	end)
+	if plr.Character then
+		task.spawn(onCharacter, plr, plr.Character)
+	end
+end
+
+Players.PlayerAdded:Connect(onPlayer)
+for _, p in ipairs(Players:GetPlayers()) do
+	task.spawn(onPlayer, p)
+end
+
+Players.PlayerRemoving:Connect(function(plr)
+	lastSwing[plr] = nil
+	saveData(plr)
+end)
+
+game:BindToClose(function()
+	for _, p in ipairs(Players:GetPlayers()) do
+		saveData(p)
+	end
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(60)
+		for _, p in ipairs(Players:GetPlayers()) do
+			saveData(p)
+		end
+	end
+end)
+]]></ProtectedString>
+</Properties></Item>
+</Item>
+<Item class="StarterGui" referent="RBX00000007"><Properties><string name="Name">StarterGui</string></Properties>
+<Item class="ScreenGui" referent="RBX00000008"><Properties>
+<string name="Name">HUD</string>
+<bool name="ResetOnSpawn">false</bool>
+<bool name="IgnoreGuiInset">true</bool>
+<token name="ZIndexBehavior">1</token>
+</Properties>
+<Item class="LocalScript" referent="RBX00000009"><Properties>
+<string name="Name">HUDClient</string>
+<bool name="Disabled">false</bool>
+<ProtectedString name="Source"><![CDATA[-- HARVEST LEGENDS X  |  LocalScript do HUD
+local Players = game:GetService("Players")
+local TS = game:GetService("TweenService")
+local RS = game:GetService("ReplicatedStorage")
+local UIS = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+local Lighting = game:GetService("Lighting")
+
+local player = Players.LocalPlayer
+local gui = script.Parent
+local remotes = RS:WaitForChild("Remotes")
+local buyAxe = remotes:WaitForChild("BuyAxe")
+local claimQuest = remotes:WaitForChild("ClaimQuest")
+
+-- esconde a mochila padrão (usamos a hotbar própria)
+task.spawn(function()
+	for _ = 1, 20 do
+		local ok = pcall(function()
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+		end)
+		if ok then
+			break
+		end
+		task.wait(0.5)
+	end
+end)
+
+local AXES = {
+	{ Name = "Machado de Madeira", Damage = 1, Price = 0,   Head = Color3.fromRGB(130, 90, 45) },
+	{ Name = "Machado de Pedra",   Damage = 2, Price = 60,  Head = Color3.fromRGB(125, 125, 132) },
+	{ Name = "Machado de Ferro",   Damage = 3, Price = 200, Head = Color3.fromRGB(195, 200, 210) },
+}
+local QUEST_GOAL = 10
+
+local function A(name, default)
+	local v = player:GetAttribute(name)
+	if v == nil then
+		return default
+	end
+	return v
+end
+
+local function fmt(n)
+	local s = tostring(math.floor(n))
+	local r = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+	r = r:gsub("^,", "")
+	return r
+end
+
+local function new(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in pairs(props) do
+		o[k] = v
+	end
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+
+local WHITE = Color3.new(1, 1, 1)
+local BLACK = Color3.new(0, 0, 0)
+
+----------------------------------------------------------------------
+-- BOTÕES DO LADO ESQUERDO (config, mochila, missões, loja)
+----------------------------------------------------------------------
+local stack = new("Frame", {
+	Name = "Menu",
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0, 12, 0.37, 0),
+	Size = UDim2.new(0, 40, 0, 4 * 40 + 3 * 4),
+}, gui)
+new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, stack)
+
+local function menuButton(order)
+	local b = new("TextButton", {
+		Text = "",
+		AutoButtonColor = true,
+		LayoutOrder = order,
+		Size = UDim2.new(0, 40, 0, 40),
+		BackgroundColor3 = Color3.fromRGB(18, 18, 22),
+		BackgroundTransparency = 0.12,
+		BorderSizePixel = 0,
+	}, stack)
+	new("UICorner", { CornerRadius = UDim.new(0, 6) }, b)
+	new("UIStroke", { Color = BLACK, Thickness = 1.5, Transparency = 0.3 }, b)
+	return b
+end
+
+local function iconText(parent, text, size, color)
+	return new("TextLabel", {
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 1, 0),
+		Font = Enum.Font.GothamBold,
+		Text = text,
+		TextSize = size,
+		TextColor3 = color or WHITE,
+	}, parent)
+end
+
+local btnSettings = menuButton(1)
+iconText(btnSettings, "⚙", 30, Color3.fromRGB(66, 170, 240))
+
+local btnBag = menuButton(2)
+iconText(btnBag, "🎒", 24)
+
+local btnQuests = menuButton(3)
+iconText(btnQuests, "📜", 24)
+
+local btnShop = menuButton(4)
+do
+	local basket = new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 0.58, 0),
+		Size = UDim2.new(0, 24, 0, 15),
+		BackgroundColor3 = Color3.fromRGB(214, 48, 80),
+		BorderSizePixel = 0,
+	}, btnShop)
+	new("UICorner", { CornerRadius = UDim.new(0, 4) }, basket)
+	local handle = new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 0.3, 0),
+		Size = UDim2.new(0, 16, 0, 8),
+		BackgroundTransparency = 1,
+	}, btnShop)
+	new("UIStroke", { Color = Color3.fromRGB(170, 170, 185), Thickness = 2 }, handle)
+	new("UICorner", { CornerRadius = UDim.new(0, 3) }, handle)
+end
+
+----------------------------------------------------------------------
+-- NÍVEL + DINHEIRO (canto inferior esquerdo)
+----------------------------------------------------------------------
+local bottomLeft = new("Frame", {
+	Name = "Stats",
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0.05, 0, 0.8, 0),
+	Size = UDim2.new(0, 200, 0, 56),
+}, gui)
+
+local levelLabel = new("TextLabel", {
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0, 4, 0, 0),
+	Size = UDim2.new(0, 160, 0, 16),
+	Font = Enum.Font.GothamBold,
+	Text = "Lv 67 0/30",
+	TextSize = 12,
+	TextColor3 = WHITE,
+	TextStrokeColor3 = BLACK,
+	TextStrokeTransparency = 0.25,
+	TextXAlignment = Enum.TextXAlignment.Left,
+}, bottomLeft)
+
+local coin = new("Frame", {
+	Position = UDim2.new(0, 0, 0, 18),
+	Size = UDim2.new(0, 36, 0, 36),
+	BackgroundColor3 = Color3.fromRGB(255, 184, 28),
+	BorderSizePixel = 0,
+}, bottomLeft)
+new("UICorner", { CornerRadius = UDim.new(1, 0) }, coin)
+new("UIStroke", { Color = Color3.fromRGB(236, 128, 12), Thickness = 3 }, coin)
+new("TextLabel", {
+	BackgroundTransparency = 1,
+	Size = UDim2.new(1, 0, 1, 0),
+	Font = Enum.Font.FredokaOne,
+	Text = "$",
+	TextSize = 22,
+	TextColor3 = Color3.fromRGB(236, 128, 12),
+}, coin)
+
+local moneyLabel = new("TextLabel", {
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0, 42, 0, 18),
+	Size = UDim2.new(0, 150, 0, 36),
+	Font = Enum.Font.FredokaOne,
+	Text = "$0",
+	TextSize = 24,
+	TextColor3 = Color3.fromRGB(255, 214, 64),
+	TextStrokeColor3 = Color3.fromRGB(92, 52, 0),
+	TextStrokeTransparency = 0.1,
+	TextXAlignment = Enum.TextXAlignment.Left,
+}, bottomLeft)
+local moneyScale = new("UIScale", { Scale = 1 }, moneyLabel)
+
+----------------------------------------------------------------------
+-- HOTBAR (slot do machado, borda azul quando equipado)
+----------------------------------------------------------------------
+local slot = new("TextButton", {
+	Name = "Hotbar",
+	Text = "",
+	AutoButtonColor = false,
+	AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.new(0.475, 0, 0.94, 0),
+	Size = UDim2.new(0, 46, 0, 46),
+	BackgroundColor3 = Color3.fromRGB(244, 244, 248),
+	BorderSizePixel = 0,
+}, gui)
+new("UICorner", { CornerRadius = UDim.new(0, 3) }, slot)
+local slotStroke = new("UIStroke", {
+	Color = Color3.fromRGB(88, 136, 232),
+	Thickness = 3,
+	ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+}, slot)
+
+local axeStick = new("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.new(0.5, 0, 0.56, 0),
+	Size = UDim2.new(0, 6, 0, 30),
+	Rotation = 18,
+	BackgroundColor3 = Color3.fromRGB(176, 124, 64),
+	BorderSizePixel = 0,
+}, slot)
+local axeHead = new("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.new(0.38, 0, 0.27, 0),
+	Size = UDim2.new(0, 16, 0, 10),
+	Rotation = 18,
+	BackgroundColor3 = AXES[1].Head,
+	BorderSizePixel = 0,
+}, slot)
+new("UICorner", { CornerRadius = UDim.new(0, 2) }, axeHead)
+
+local function toggleEquip()
+	local char = player.Character
+	if not char then
+		return
+	end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return
+	end
+	if char:FindFirstChildOfClass("Tool") then
+		hum:UnequipTools()
+	else
+		local bp = player:FindFirstChildOfClass("Backpack")
+		local t = bp and bp:FindFirstChildOfClass("Tool")
+		if t then
+			hum:EquipTool(t)
+		end
+	end
+end
+
+slot.Activated:Connect(toggleEquip)
+UIS.InputBegan:Connect(function(input, processed)
+	if processed then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.One then
+		toggleEquip()
+	end
+end)
+
+task.spawn(function()
+	while true do
+		local char = player.Character
+		local equipped = char and char:FindFirstChildOfClass("Tool") ~= nil
+		slotStroke.Color = equipped and Color3.fromRGB(88, 136, 232) or Color3.fromRGB(70, 70, 82)
+		slot.BackgroundColor3 = equipped and Color3.fromRGB(244, 244, 248) or Color3.fromRGB(205, 205, 212)
+		task.wait(0.1)
+	end
+end)
+
+----------------------------------------------------------------------
+-- PAINEL (Configurações / Mochila / Missões / Loja)
+----------------------------------------------------------------------
+local panel = new("Frame", {
+	Name = "Panel",
+	Visible = false,
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.new(0.5, 0, 0.5, 0),
+	Size = UDim2.new(0, 340, 0, 250),
+	BackgroundColor3 = Color3.fromRGB(24, 24, 30),
+	BorderSizePixel = 0,
+	ZIndex = 10,
+}, gui)
+new("UICorner", { CornerRadius = UDim.new(0, 12) }, panel)
+new("UIStroke", { Color = Color3.fromRGB(70, 70, 88), Thickness = 2 }, panel)
+
+local titleLabel = new("TextLabel", {
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0, 16, 0, 10),
+	Size = UDim2.new(0, 260, 0, 28),
+	Font = Enum.Font.FredokaOne,
+	Text = "",
+	TextSize = 22,
+	TextColor3 = WHITE,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	ZIndex = 11,
+}, panel)
+
+local closeBtn = new("TextButton", {
+	Position = UDim2.new(1, -40, 0, 8),
+	Size = UDim2.new(0, 30, 0, 30),
+	BackgroundColor3 = Color3.fromRGB(200, 56, 70),
+	Text = "X",
+	Font = Enum.Font.GothamBold,
+	TextSize = 16,
+	TextColor3 = WHITE,
+	BorderSizePixel = 0,
+	ZIndex = 11,
+}, panel)
+new("UICorner", { CornerRadius = UDim.new(0, 8) }, closeBtn)
+
+local body = new("Frame", {
+	BackgroundTransparency = 1,
+	Position = UDim2.new(0, 16, 0, 48),
+	Size = UDim2.new(1, -32, 1, -60),
+	ZIndex = 11,
+}, panel)
+
+local current = nil
+local message = ""
+local showNames = true
+local shadows = true
+local renderers = {}
+
+local function clearBody()
+	for _, c in ipairs(body:GetChildren()) do
+		c:Destroy()
+	end
+end
+
+local function text(str, y, size, color, align)
+	return new("TextLabel", {
+		BackgroundTransparency = 1,
+		Position = UDim2.new(0, 0, 0, y),
+		Size = UDim2.new(1, 0, 0, size + 6),
+		Font = Enum.Font.GothamBold,
+		Text = str,
+		TextSize = size,
+		TextColor3 = color or WHITE,
+		TextXAlignment = align or Enum.TextXAlignment.Left,
+		ZIndex = 12,
+	}, body)
+end
+
+local function button(str, x, y, w, h, color, callback)
+	local b = new("TextButton", {
+		Position = UDim2.new(0, x, 0, y),
+		Size = UDim2.new(0, w, 0, h),
+		BackgroundColor3 = color,
+		Text = str,
+		Font = Enum.Font.GothamBold,
+		TextSize = 13,
+		TextColor3 = WHITE,
+		BorderSizePixel = 0,
+		AutoButtonColor = callback ~= nil,
+		ZIndex = 12,
+	}, body)
+	new("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+	if callback then
+		b.Activated:Connect(callback)
+	end
+	return b
+end
+
+local GREEN = Color3.fromRGB(52, 160, 84)
+local GRAY = Color3.fromRGB(70, 70, 82)
+local RED = Color3.fromRGB(190, 60, 70)
+
+local function renderPanel()
+	clearBody()
+	if current and renderers[current] then
+		renderers[current]()
+	end
+end
+
+local function openPanel(name)
+	if current == name then
+		current = nil
+		panel.Visible = false
+		return
+	end
+	current = name
+	message = ""
+	panel.Visible = true
+	renderPanel()
+end
+
+closeBtn.Activated:Connect(function()
+	current = nil
+	panel.Visible = false
+end)
+
+renderers.settings = function()
+	titleLabel.Text = "Configurações"
+	text("Nomes dos jogadores", 6, 14)
+	button(showNames and "LIGADO" or "DESLIGADO", 210, 2, 98, 28, showNames and GREEN or RED, function()
+		showNames = not showNames
+		renderPanel()
+	end)
+	text("Sombras", 50, 14)
+	button(shadows and "LIGADO" or "DESLIGADO", 210, 46, 98, 28, shadows and GREEN or RED, function()
+		shadows = not shadows
+		Lighting.GlobalShadows = shadows
+		renderPanel()
+	end)
+	text("Harvest Legends X", 120, 12, Color3.fromRGB(150, 150, 165))
+end
+
+renderers.bag = function()
+	titleLabel.Text = "Mochila"
+	local axe = AXES[A("Axe", 1)]
+	text("Madeira: " .. fmt(A("Wood", 0)), 6, 16)
+	text("Árvores cortadas: " .. fmt(A("TreesCut", 0)), 38, 16)
+	text("Machado: " .. axe.Name, 70, 16)
+	text("Dano por golpe: " .. axe.Damage, 102, 16)
+end
+
+renderers.quests = function()
+	titleLabel.Text = "Missões"
+	local prog = A("QuestProgress", 0)
+	text("Lenhador Iniciante", 4, 16)
+	text("Corte " .. QUEST_GOAL .. " árvores  (" .. prog .. "/" .. QUEST_GOAL .. ")", 32, 13, Color3.fromRGB(190, 190, 205))
+	local barBg = new("Frame", {
+		Position = UDim2.new(0, 0, 0, 66),
+		Size = UDim2.new(1, 0, 0, 16),
+		BackgroundColor3 = Color3.fromRGB(46, 46, 58),
+		BorderSizePixel = 0,
+		ZIndex = 12,
+	}, body)
+	new("UICorner", { CornerRadius = UDim.new(0, 8) }, barBg)
+	local fill = new("Frame", {
+		Size = UDim2.new(math.clamp(prog / QUEST_GOAL, 0, 1), 0, 1, 0),
+		BackgroundColor3 = Color3.fromRGB(255, 190, 40),
+		BorderSizePixel = 0,
+		ZIndex = 13,
+	}, barBg)
+	new("UICorner", { CornerRadius = UDim.new(0, 8) }, fill)
+	text("Recompensa: $50 + 10 XP", 92, 13, Color3.fromRGB(255, 214, 64))
+	local done = prog >= QUEST_GOAL
+	button(done and "RESGATAR" or "EM ANDAMENTO", 0, 124, 140, 32, done and GREEN or GRAY, done and function()
+		local ok, msg = claimQuest:InvokeServer()
+		message = msg or ""
+		renderPanel()
+	end or nil)
+	text(message, 160, 13, Color3.fromRGB(150, 220, 160))
+end
+
+renderers.shop = function()
+	titleLabel.Text = "Loja"
+	local cur = A("Axe", 1)
+	for i, def in ipairs(AXES) do
+		local y = (i - 1) * 46
+		text(def.Name, y, 14)
+		text("Dano " .. def.Damage .. " por golpe", y + 20, 11, Color3.fromRGB(170, 170, 185))
+		if i <= cur then
+			button(i == cur and "EQUIPADO" or "COMPRADO", 196, y + 2, 112, 30, GRAY, nil)
+		elseif i == cur + 1 then
+			button("COMPRAR $" .. def.Price, 196, y + 2, 112, 30, GREEN, function()
+				local ok, msg = buyAxe:InvokeServer(i)
+				message = msg or ""
+				renderPanel()
+			end)
+		else
+			button("BLOQUEADO", 196, y + 2, 112, 30, RED, nil)
+		end
+	end
+	text(message, 142, 13, Color3.fromRGB(150, 220, 160))
+end
+
+btnSettings.Activated:Connect(function() openPanel("settings") end)
+btnBag.Activated:Connect(function() openPanel("bag") end)
+btnQuests.Activated:Connect(function() openPanel("quests") end)
+btnShop.Activated:Connect(function() openPanel("shop") end)
+
+----------------------------------------------------------------------
+-- ATUALIZAÇÃO DO HUD
+----------------------------------------------------------------------
+local lastMoney
+
+local function refresh()
+	local money = A("Money", 0)
+	moneyLabel.Text = "$" .. fmt(money)
+	if lastMoney and money > lastMoney then
+		moneyScale.Scale = 1.2
+		TS:Create(moneyScale, TweenInfo.new(0.18), { Scale = 1 }):Play()
+	end
+	lastMoney = money
+
+	levelLabel.Text = "Lv " .. A("Level", 1) .. " " .. A("XP", 0) .. "/" .. A("XPNeeded", 30)
+	axeHead.BackgroundColor3 = AXES[A("Axe", 1)].Head
+
+	if panel.Visible then
+		renderPanel()
+	end
+end
+
+for _, name in ipairs({ "Money", "Level", "XP", "XPNeeded", "Wood", "TreesCut", "Axe", "QuestProgress" }) do
+	player:GetAttributeChangedSignal(name):Connect(refresh)
+end
+refresh()
+
+-- ligar/desligar nametags
+task.spawn(function()
+	while true do
+		for _, p in ipairs(Players:GetPlayers()) do
+			local c = p.Character
+			local head = c and c:FindFirstChild("Head")
+			local tag = head and head:FindFirstChild("NameTag")
+			if tag then
+				tag.Enabled = showNames
+			end
+		end
+		task.wait(0.5)
+	end
+end)
+
+player.CameraMaxZoomDistance = 40
+]]></ProtectedString>
+</Properties></Item>
+</Item>
+</Item>
+<Item class="StarterPack" referent="RBX0000000A"><Properties><string name="Name">StarterPack</string></Properties></Item>
+<Item class="StarterPlayer" referent="RBX0000000B"><Properties><string name="Name">StarterPlayer</string>
+<float name="CameraMaxZoomDistance">40</float>
+</Properties>
+<Item class="StarterPlayerScripts" referent="RBX0000000C"><Properties><string name="Name">StarterPlayerScripts</string></Properties></Item>
+<Item class="StarterCharacterScripts" referent="RBX0000000D"><Properties><string name="Name">StarterCharacterScripts</string></Properties></Item>
+</Item>
+</roblox>
